@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data Peserta Sudah Membayar</title>
+<title>Lomba Mancing Danau</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#172033}
 .container{max-width:1100px;margin:auto;padding:24px}.header{background:#172033;color:#fff;border-radius:18px;padding:24px;margin-bottom:18px}
@@ -16,37 +16,63 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px}.page-info{font-size:13px;color:#64748b}
 .modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.box{background:white;width:min(500px,100%);border-radius:16px;padding:22px}.box h2{margin-top:0}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:11px;border:1px solid #d8dee9;border-radius:10px;font-size:15px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .note{font-size:12px;color:#64748b;margin-top:10px}
+.prize-panel{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #00000008}
+.prize-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.prize-head h3{margin:0;font-size:16px}
+.prize-count{display:flex;align-items:center;gap:8px}
+.prize-count label{font-size:13px;color:#64748b}
+.prize-count select{padding:9px 12px;border:1px solid #d8dee9;border-radius:10px;font-size:15px;background:#fff;font-weight:600;outline:none}
+.winners{display:flex;flex-direction:column;gap:10px}
+.winner-card{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px}
+.winner-card:nth-child(1){background:#fffbea;border-color:#fcd34d}
+.winner-card:nth-child(2){background:#f8fafc;border-color:#cbd5e1}
+.winner-card:nth-child(3){background:#fff7ed;border-color:#fdba74}
+.winner-medal{font-size:24px;flex:0 0 auto}
+.winner-info{flex:1;min-width:0}
+.winner-name{font-weight:700;font-size:15px;word-break:break-word}
+.winner-desa{font-size:12px;color:#64748b;word-break:break-word}
+.winner-weight{font-weight:800;font-size:16px;flex:0 0 auto}
+.winner-empty{color:#64748b;font-size:13px;text-align:center;padding:10px}
+td.nominasi{font-weight:700;color:#172033;white-space:nowrap}
+td.nominasi:empty::after{content:'—';color:#cbd5e1;font-weight:400}
+tr.winner-row{background:#fffbeb}
+tr.winner-row td.no{background:#f59e0b}
+.rank-badge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;background:#f59e0b;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
 @media(max-width:700px){
-  body{padding:0;background:#eef2f7}
+  body{padding:0;background:#eef2f7;overflow-x:hidden}
   .container{padding:8px}
   .header{padding:16px;border-radius:0 0 18px 18px;margin-bottom:12px}
   .header h1{font-size:20px;line-height:1.3}
   .header p{font-size:13px}
   .toolbar{display:flex;flex-direction:column;gap:8px}
-  .search{width:100%;min-width:0;font-size:16px;padding:14px}
-  .toolbar button{width:100%;padding:13px;font-size:14px}
+  .search{width:100%;min-width:0;max-width:100%;font-size:16px;padding:14px}
+  .toolbar button{width:100%;max-width:100%;min-width:0;padding:13px;font-size:14px}
+  .modal-actions{display:flex;width:100%}
+  .modal-actions button{flex:1;padding:13px;font-size:15px}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .stat{min-width:0;padding:10px 6px;text-align:center;border-radius:10px}
   .stat b{font-size:16px}
   .stat span{font-size:10px}
   .table-wrap{border:0;background:transparent;box-shadow:none;overflow:visible}
-  table,thead,tbody,tr,td{display:block;width:100%}
+  table,thead,tbody,tr,td{display:block;width:100%;min-width:0}
   thead{display:none}
   tbody{display:flex;flex-direction:column;gap:10px}
   tr{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
     background:#fff;
     border-radius:16px;
-    padding:14px;
+    padding:12px;
     box-shadow:0 2px 10px rgba(0,0,0,.08);
-    position:relative;
     border:1px solid #e5e7eb;
   }
   td{border:0;padding:0}
   td.no{
-    position:absolute;
-    top:12px;
-    right:12px;
+    flex:0 0 auto;
     min-width:44px;
+    max-width:56px;
     text-align:center;
     background:#172033;
     color:#fff;
@@ -55,10 +81,11 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
     font-size:12px;
     font-weight:700;
     line-height:1;
+    box-sizing:border-box;
   }
   td:nth-child(2){
-    padding-right:64px;
-    margin-bottom:6px;
+    flex:1 1 auto;
+    min-width:0;
     font-size:17px;
     font-weight:700;
     line-height:1.4;
@@ -66,18 +93,30 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
     word-break:break-word;
   }
   td:nth-child(3){
+    flex:1 1 100%;
     font-size:13px;
     color:#64748b;
-    margin-bottom:14px;
+    margin-bottom:10px;
     word-break:break-word;
   }
+  td:nth-child(4){
+    flex:1 1 100%;
+    font-size:14px;
+    font-weight:700;
+    color:#172033;
+    margin-bottom:10px;
+    word-break:break-word;
+  }
+  td.nominasi::before{content:'Berat ikan: ';font-weight:400;color:#64748b;margin-right:4px}
   td.actions{
+    flex:1 1 100%;
     display:flex;
     gap:8px;
     width:100%;
   }
   .actions button{
     flex:1;
+    min-width:0;
     padding:11px 8px;
     margin:0;
     border-radius:10px;
@@ -90,9 +129,9 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
     margin-top:10px;
     padding:12px;
   }
+  .pagination button{min-width:44px;padding:10px}
 }
 @media(max-width:380px){
-  .toolbar{grid-template-columns:1fr}
   .search{grid-column:auto}
   .stats{grid-template-columns:1fr 1fr 1fr}
   .stat b{font-size:15px}
@@ -102,12 +141,12 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
 <body>
 <div class="container">
   <div class="header">
-    <h1>Peserta yang Sudah Membayar</h1>
-    <p>Data peserta • pencarian cepat • CRUD • tersimpan di browser</p>
+    <h1>Lomba Mancing Danau</h1>
+    <p>Buper Munjuluhur - Karang Banjar</p>
   </div>
 
   <div class="toolbar">
-    <input id="search" class="search" placeholder="Cari nama atau desa..." autocomplete="off">
+    <input id="search" class="search" placeholder="Cari nama, desa, atau nomor..." autocomplete="off">
     <button class="primary" onclick="openAdd()">+ Tambah Peserta</button>
     <button class="secondary" onclick="resetData()">Reset Data Awal</button>
   </div>
@@ -118,9 +157,31 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
     <div class="stat"><b id="lastNo">0</b><span>Nomor terbesar</span></div>
   </div>
 
+  <div class="prize-panel">
+    <div class="prize-head">
+      <h3>🏆 Juara Ikan Terberat</h3>
+      <div class="prize-count">
+        <label for="winnerCount">Jumlah juara</label>
+        <select id="winnerCount" onchange="render()">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+    </div>
+    <div id="winners" class="winners"></div>
+  </div>
+
   <div class="table-wrap">
     <table>
-      <thead><tr><th>No.</th><th>Nama</th><th>Desa / Wilayah</th><th>Aksi</th></tr></thead>
+      <thead><tr><th>No.</th><th>Nama</th><th>Desa / Wilayah</th><th>Nominasi</th><th>Aksi</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
     <div id="empty" class="empty" style="display:none">Data tidak ditemukan.</div>
@@ -138,6 +199,7 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
     <h2 id="modalTitle">Tambah Peserta</h2>
     <div class="field"><label>Nama</label><input id="namaInput"></div>
     <div class="field"><label>Desa / Wilayah</label><input id="desaInput"></div>
+    <div class="field"><label>Nominasi (Berat Ikan, kg)</label><input id="nominasiInput" type="number" step="0.01" min="0" placeholder="contoh: 2.5"></div>
     <div class="modal-actions">
       <button class="secondary" onclick="closeModal()">Batal</button>
       <button class="primary" onclick="saveData()">Simpan</button>
@@ -179,42 +241,82 @@ function applySearch(){
   filtered=data.filter(x=>{
     const nama=normalize(x.nama);
     const desa=normalize(x.desa);
-    return !q || nama.includes(q) || desa.includes(q);
+    const no=String(x.no);
+    return !q || nama.includes(q) || desa.includes(q) || no.includes(q);
   });
   currentPage=1;
   render();
 }
 function render(){
   const start=(currentPage-1)*pageSize, rows=filtered.slice(start,start+pageSize);
-  document.getElementById('tbody').innerHTML=rows.map(x=>`
-    <tr>
+  const rankMap=buildRankMap();
+  document.getElementById('tbody').innerHTML=rows.map(x=>{
+    const r=rankMap.get(x.no);
+    const w=(x.nominasi==null||x.nominasi==='')?'':x.nominasi;
+    return `
+    <tr class="${r?'winner-row':''}">
       <td class="no">${x.no}</td>
-      <td><strong>${escapeHtml(x.nama)}</strong></td>
+      <td><strong>${escapeHtml(x.nama)}</strong>${r?`<span class="rank-badge">${rankName(r)}</span>`:''}</td>
       <td>${escapeHtml(x.desa)}</td>
+      <td class="nominasi">${escapeHtml(w)}</td>
       <td class="actions">
         <button class="edit" onclick="openEdit(${x.no})">Edit</button>
         <button class="danger" onclick="deleteData(${x.no})">Hapus</button>
       </td>
-    </tr>`).join('');
+    </tr>`;
+  }).join('');
   document.getElementById('empty').style.display=rows.length?'none':'block';
   document.getElementById('total').textContent=data.length;
   document.getElementById('shown').textContent=filtered.length;
   document.getElementById('lastNo').textContent=data.length?Math.max(...data.map(x=>x.no)):0;
   const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
   document.getElementById('pageInfo').textContent=`Halaman ${currentPage} / ${pages}`;
+  renderWinners();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
-function openAdd(){editingNo=null;document.getElementById('modalTitle').textContent='Tambah Peserta';document.getElementById('namaInput').value='';document.getElementById('desaInput').value='';document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
-function openEdit(no){const x=data.find(v=>v.no===no);if(!x)return;editingNo=no;document.getElementById('modalTitle').textContent='Edit Peserta';document.getElementById('namaInput').value=x.nama;document.getElementById('desaInput').value=x.desa;document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
+function getRanked(){
+  return data
+    .map(x=>({x,w:parseFloat(x.nominasi)}))
+    .filter(o=>!isNaN(o.w)&&o.w>0)
+    .sort((a,b)=>b.w-a.w);
+}
+function winnerCount(){
+  const v=parseInt(document.getElementById('winnerCount').value,10);
+  return isNaN(v)?3:v;
+}
+function rankName(i){return i===1?'Juara 1':i===2?'Juara 2':i===3?'Juara 3':`Juara ${i}`}
+function buildRankMap(){
+  const ranked=getRanked().slice(0,winnerCount());
+  return new Map(ranked.map((o,i)=>[o.x.no,i+1]));
+}
+const MEDALS=['🥇','🥈','🥉'];
+function renderWinners(){
+  const ranked=getRanked().slice(0,winnerCount());
+  const el=document.getElementById('winners');
+  if(!ranked.length){el.innerHTML='<div class="winner-empty">Belum ada data nominasi. Isi berat ikan pada kolom Nominasi.</div>';return;}
+  el.innerHTML=ranked.map((o,i)=>`
+    <div class="winner-card">
+      <div class="winner-medal">${MEDALS[i]||'🏅'}</div>
+      <div class="winner-info">
+        <div class="winner-name">${escapeHtml(o.x.nama)}</div>
+        <div class="winner-desa">No. ${o.x.no} • ${escapeHtml(o.x.desa)}</div>
+      </div>
+      <div class="winner-weight">${o.w} kg</div>
+    </div>`).join('');
+}
+function openAdd(){editingNo=null;document.getElementById('modalTitle').textContent='Tambah Peserta';document.getElementById('namaInput').value='';document.getElementById('desaInput').value='';document.getElementById('nominasiInput').value='';document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
+function openEdit(no){const x=data.find(v=>v.no===no);if(!x)return;editingNo=no;document.getElementById('modalTitle').textContent='Edit Peserta';document.getElementById('namaInput').value=x.nama;document.getElementById('desaInput').value=x.desa;document.getElementById('nominasiInput').value=x.nominasi==null?'':x.nominasi;document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 function saveData(){
   const nama=document.getElementById('namaInput').value.trim(), desa=document.getElementById('desaInput').value.trim();
+  const rawNom=document.getElementById('nominasiInput').value.trim();
   if(!nama||!desa){alert('Nama dan desa/wilayah wajib diisi.');return}
+  const nominasi=rawNom===''||isNaN(parseFloat(rawNom))?null:parseFloat(rawNom);
   if(editingNo!==null){
-    const x=data.find(v=>v.no===editingNo); if(x){x.nama=nama;x.desa=desa}
+    const x=data.find(v=>v.no===editingNo); if(x){x.nama=nama;x.desa=desa;x.nominasi=nominasi}
   }else{
     const nextNo=data.length?Math.max(...data.map(x=>x.no))+1:1;
-    data.push({no:nextNo,nama,desa});
+    data.push({no:nextNo,nama,desa,nominasi});
   }
   persist();closeModal();applySearch();
 }
