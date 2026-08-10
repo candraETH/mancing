@@ -1,7 +1,9 @@
 import http from 'node:http';
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import path from 'node:path';
 
 try { process.loadEnvFile(); } catch {}
 
@@ -10,10 +12,54 @@ const DB_ID = process.env.NOTION_DB;
 const PORT = process.env.PORT || 3000;
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 let ADMIN_PASS = process.env.ADMIN_PASS || 'admin123';
-const HTML_FILE = fileURLToPath(new URL('./peserta.html', import.meta.url));
-const INDEX_FILE = fileURLToPath(new URL('./index.html', import.meta.url));
-const LOGIN_FILE = fileURLToPath(new URL('./login.html', import.meta.url));
 const ENV_FILE = fileURLToPath(new URL('./.env', import.meta.url));
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+function firstExisting(...candidates) {
+  for (const c of candidates) {
+    try {
+      if (existsSync(c)) return c;
+    } catch {}
+  }
+  return candidates[0];
+}
+
+const HTML_FILE = firstExisting(
+  path.join(HERE, 'peserta.html'),
+  path.join(HERE, '..', 'peserta.html'),
+  path.join(process.cwd(), 'peserta.html'),
+  path.join(process.cwd(), '..', 'peserta.html'),
+);
+const INDEX_FILE = firstExisting(
+  path.join(HERE, 'index.html'),
+  path.join(HERE, '..', 'index.html'),
+  path.join(process.cwd(), 'index.html'),
+  path.join(process.cwd(), '..', 'index.html'),
+);
+const LOGIN_FILE = firstExisting(
+  path.join(HERE, 'login.html'),
+  path.join(HERE, '..', 'login.html'),
+  path.join(process.cwd(), 'login.html'),
+  path.join(process.cwd(), '..', 'login.html'),
+);
+
+const ASSET_ROOTS = [
+  path.join(HERE, 'asset'),
+  path.join(HERE, '..', 'asset'),
+  path.join(process.cwd(), 'asset'),
+  path.join(process.cwd(), '..', 'asset'),
+];
+function assetPath(urlPath) {
+  const rel = urlPath.replace(/^\/asset\//, '');
+  for (const root of ASSET_ROOTS) {
+    const p = path.join(root, rel);
+    try {
+      if (existsSync(p)) return p;
+    } catch {}
+  }
+  return path.join(ASSET_ROOTS[0], rel);
+}
 
 if (!TOKEN || !DB_ID) {
   console.error('Set NOTION_TOKEN dan NOTION_DB dulu, contoh:');
@@ -22,7 +68,10 @@ if (!TOKEN || !DB_ID) {
   process.exit(1);
 }
 
-const sessions = new Set();
+let SESSION_SECRET = process.env.SESSION_SECRET || `peka-${ADMIN_PASS}-${TOKEN}`;
+function SESSION_SECRET_REFRESH() {
+  SESSION_SECRET = process.env.SESSION_SECRET || `peka-${ADMIN_PASS}-${TOKEN}`;
+}
 const SESSION_COOKIE = 'peka_session';
 
 function hashPass(p) {
@@ -35,9 +84,28 @@ function getSessionToken(req) {
   return m ? m[1] : null;
 }
 
+function signToken(user) {
+  const payload = Buffer.from(JSON.stringify({ u: user, exp: Date.now() + 24 * 3600 * 1000 })).toString('base64url');
+  const sig = createHash('sha256').update(`${payload}.${SESSION_SECRET}`).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyToken(token) {
+  if (!token) return null;
+  try {
+    const [payload, sig] = token.split('.');
+    const expected = createHash('sha256').update(`${payload}.${SESSION_SECRET}`).digest('base64url');
+    if (sig !== expected) return null;
+    const d = JSON.parse(Buffer.from(payload, 'base64url').toString());
+    if (!d.exp || d.exp < Date.now()) return null;
+    return d;
+  } catch {
+    return null;
+  }
+}
+
 function isAuthed(req) {
-  const t = getSessionToken(req);
-  return t && sessions.has(t);
+  return !!verifyToken(getSessionToken(req));
 }
 
 async function notion(path, { method = 'GET', body } = {}) {
@@ -139,15 +207,14 @@ async function findPageByNo(no) {
   return pages.find(p => parsePage(p).no === Number(no));
 }
 
-const server = http.createServer(async (req, res) => {
+export default async function handler(req, res) {
   try {
     const u = new URL(req.url, `http://${req.headers.host}`);
 
     if (u.pathname === '/api/login' && req.method === 'POST') {
       const body = await readBody(req);
       if (String(body.username||'') === ADMIN_USER && hashPass(body.password) === hashPass(ADMIN_PASS)) {
-        const token = randomBytes(24).toString('hex');
-        sessions.add(token);
+        const token = signToken(ADMIN_USER);
         res.writeHead(200, {
           'Content-Type': 'application/json; charset=utf-8',
           'Set-Cookie': `${SESSION_COOKIE}=${token}; HttpOnly; Path=/; Max-Age=86400; SameSite=Lax`,
@@ -158,7 +225,6 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (u.pathname === '/api/logout' && req.method === 'POST') {
-      sessions.delete(getSessionToken(req));
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
         'Set-Cookie': `${SESSION_COOKIE}=; HttpOnly; Path=/; Max-Age=0`,
@@ -172,6 +238,11 @@ const server = http.createServer(async (req, res) => {
       if (hashPass(body.oldPassword) !== hashPass(ADMIN_PASS)) return json(res, 400, { error: 'password lama salah' });
       const np = String(body.newPassword || '');
       if (np.length < 6) return json(res, 400, { error: 'password baru minimal 6 karakter' });
+      if (process.env.VERCEL) {
+        ADMIN_PASS = np;
+        SESSION_SECRET_REFRESH();
+        return json(res, 200, { ok: true, note: 'tersimpan sementara di memori' });
+      }
       try {
         let env = await readFile(ENV_FILE, 'utf8');
         const re = /^ADMIN_PASS=.*$/m;
@@ -181,6 +252,7 @@ const server = http.createServer(async (req, res) => {
         return json(res, 500, { error: 'gagal menyimpan password' });
       }
       ADMIN_PASS = np;
+      SESSION_SECRET_REFRESH();
       return json(res, 200, { ok: true });
     }
 
@@ -265,7 +337,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (u.pathname.startsWith('/asset/')) {
-      const file = fileURLToPath(new URL(`.${u.pathname}`, import.meta.url));
+      const file = assetPath(u.pathname);
       const ext = file.split('.').pop().toLowerCase();
       const mime = {
         jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
@@ -302,6 +374,8 @@ const server = http.createServer(async (req, res) => {
     console.error(e);
     return json(res, 500, { error: String((e && e.message) || e) });
   }
-});
+}
 
-server.listen(PORT, () => console.log(`Server jalan di http://localhost:${PORT}`));
+if (!process.env.VERCEL) {
+  http.createServer(handler).listen(PORT, () => console.log(`Server jalan di http://localhost:${PORT}`));
+}
