@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Admin | Lomba Mancing Danau</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10231b;--forest:#123327;--forest-2:#0b2018;--gold:#c9963f;--gold-2:#e4c26c;--paper:#f7f2e8;--line:#e2dacd;--muted:#6d746d}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 88% 9%,rgba(201,150,63,.17) 0 2px,transparent 3px) 0 0/15px 15px,linear-gradient(180deg,#f8f4ec 0,#eef2ef 100%);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.logo{width:74px;height:74px;object-fit:contain;border-radius:16px;background:var(--forest-2);border:1px solid var(--gold);margin:0 auto 18px;display:block;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+h1{font-family:Georgia,Times New Roman,serif;font-size:26px;margin:0 0 4px;color:var(--forest-2);text-align:center}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a574e;margin-bottom:7px}
+.field input{width:100%;padding:13px 14px;border:1px solid #d8d0c2;border-radius:12px;font-size:15px;background:#fbf8f2;outline:0}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,150,63,.16)}
+button{width:100%;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#1b4a38,#102f23);color:#fff;border:1px solid #0d241b}
+button:hover{filter:brightness(1.08)}
+.error{display:none;background:#fff1ed;border:1px solid #f0c1b7;color:#a33626;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;margin-bottom:16px;text-align:center}
+.back{display:block;text-align:center;margin-top:18px;font-size:13px;color:var(--muted);text-decoration:none;font-weight:700}
+.back:hover{color:var(--forest)}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="asset/logo.png" alt="Logo" class="logo">
+  <h1>Login Admin</h1>
+  <p class="sub">Lomba Mancing Danau - Buper Munjuluhur</p>
+  <div id="error" class="error"></div>
+  <form onsubmit="doLogin(event)">
+    <div class="field"><label>Username</label><input id="username" autocomplete="username" autofocus></div>
+    <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div>
+    <button type="submit">Masuk Dashboard</button>
+  </form>
+  <a class="back" href="/">← Kembali ke website</a>
+</div>
+<script>
+async function doLogin(e){
+  e.preventDefault();
+  const err=document.getElementById('error');
+  err.style.display='none';
+  const res=await fetch('api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});
+  if(res.ok){location.href='/admin';return;}
+  const d=await res.json().catch(()=>({}));
+  err.textContent=d.error||'Gagal masuk. Coba lagi.';
+  err.style.display='block';
+}
+document.getElementById('username').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('password').focus()});
+</script>
+</body>
+</html>

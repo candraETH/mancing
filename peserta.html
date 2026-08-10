@@ -15,7 +15,7 @@
 button{border:0;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:600}.primary{background:#172033;color:white}.secondary{background:#e2e8f0;color:#172033}.danger{background:#fee2e2;color:#b91c1c}.edit{background:#e0e7ff;color:#3730a3}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.stat{background:white;border:1px solid #e5e7eb;border-radius:12px;padding:12px 16px;min-width:145px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#64748b}
 .table-wrap{background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:auto;box-shadow:0 5px 18px #00000008}
-table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid #eef1f5}th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;position:sticky;top:0}td.no{width:70px;color:#64748b;font-weight:700}td.actions{white-space:nowrap;width:150px}.actions button{padding:7px 10px;font-size:12px;margin-right:5px}.empty{text-align:center;padding:35px;color:#64748b}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid #eef1f5}th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;position:sticky;top:0}td.no{width:70px;color:#64748b;font-weight:700}td.actions{white-space:nowrap;width:320px}.actions button{padding:9px 12px;font-size:12px;margin-right:6px;min-width:64px}.empty{text-align:center;padding:35px;color:#64748b}
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px}.page-info{font-size:13px;color:#64748b}
 .modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.box{background:white;width:min(500px,100%);border-radius:16px;padding:22px}.box h2{margin-top:0}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:11px;border:1px solid #d8dee9;border-radius:10px;font-size:15px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .note{font-size:12px;color:#64748b;margin-top:10px}
@@ -37,10 +37,23 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 14p
 .winner-weight{font-weight:800;font-size:16px;flex:0 0 auto}
 .winner-empty{color:#64748b;font-size:13px;text-align:center;padding:10px}
 td.nominasi{font-weight:700;color:#172033;white-space:nowrap}
+td.kode-cell{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:800;letter-spacing:.04em;color:#8a672f;white-space:nowrap}
+.copy-btn{margin-left:6px;padding:4px 8px;font-size:11px;font-weight:800;border:1px solid #d8d0c2;border-radius:8px;background:#fff;color:#37423a;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.copy-btn:hover{background:#f3ede3}
+.copy-btn.copied{background:#0c7a4b;color:#fff;border-color:#0c7a4b}
 td.nominasi:empty::after{content:'—';color:#cbd5e1;font-weight:400}
 tr.winner-row{background:#fffbeb}
 tr.winner-row td.no{background:#f59e0b}
 .rank-badge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;background:#f59e0b;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.badge-hadir{display:inline-block;background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.badge-belum{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+button.checkin{background:#0c7a4b;color:#fff;border:1px solid #0a5e3a;padding:10px 16px;font-size:13px;min-height:42px}
+button.checkin:active{transform:scale(.97)}
+.hadir-cell{white-space:nowrap}
+.th-aksi{white-space:nowrap}
+.filter-select{margin-left:8px;padding:6px 8px;border:1px solid #d8d0c2;border-radius:8px;font-size:12px;font-weight:700;background:#fff;color:#37423a;cursor:pointer;outline:none}
+.filter-select:focus{border-color:#172033}
+.mobile-filter{display:none}
 .sync-status{font-size:12px;color:#64748b;margin:8px 0 0}
 .sync-status.ok{color:#047857}
 .sync-status.err{color:#b91c1c}
@@ -61,6 +74,9 @@ tr.winner-row td.no{background:#f59e0b}
   .stat b{font-size:16px}
   .stat span{font-size:10px}
   .table-wrap{border:0;background:transparent;box-shadow:none;overflow:visible}
+  .mobile-filter{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .mobile-filter label{font-size:12px;font-weight:800;color:#64748b}
+  .mobile-filter select{flex:1;padding:10px;border:1px solid #d8dee9;border-radius:10px;font-size:15px;font-weight:700;background:#fff;outline:none}
   table,thead,tbody,tr,td{display:block;width:100%;min-width:0}
   thead{display:none}
   tbody{display:flex;flex-direction:column;gap:10px}
@@ -170,6 +186,7 @@ tr.winner-row td.no{background:#f59e0b}
 .coupon .c-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#10281d;color:#e6bb5b;border:2px solid #d6a34e;box-shadow:0 7px 14px rgba(0,0,0,.16);font-size:25px}
 .coupon .c-label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6f6b63;font-weight:700;margin-bottom:6px}
 .coupon .c-value{display:block;font-size:24px;line-height:1.2;font-weight:850;color:#15191a;word-break:break-word}
+.coupon .c-kode{font-size:19px;letter-spacing:.08em;font-family:ui-monospace,Consolas,monospace;font-weight:900;color:#10281d}
 .coupon .c-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;background:#f1eadf;border:1px solid #e0d5c5;border-radius:12px;padding:12px 14px;font-size:15px;color:#3f403d;text-align:center}
 .coupon .c-foot{height:72px;margin:22px -34px 0;background:#10281d;position:relative;z-index:0}
 @media print{
@@ -202,30 +219,424 @@ tr.winner-row td.no{background:#f59e0b}
   .kupon-actions{grid-template-columns:1fr;gap:10px;padding:0}
   .kupon-actions button{padding:14px 16px;font-size:16px}
 }
+
+/* Professional admin skin */
+:root{--admin-ink:#10231b;--admin-green:#123327;--admin-deep:#0b2018;--admin-gold:#c9963f;--admin-paper:#f7f2e8;--admin-line:#e2dacd;--admin-muted:#6d746d}
+body{background:linear-gradient(180deg,#f8f4ec 0,#eef2ef 100%);color:var(--admin-ink)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 9%,rgba(201,150,63,.17) 0 2px,transparent 3px) 0 0/15px 15px;opacity:.72}
+.container{max-width:1240px;padding:28px;position:relative}
+.header{background:linear-gradient(135deg,var(--admin-deep),var(--admin-green));border:1px solid rgba(228,194,108,.32);border-radius:24px;padding:26px 28px;box-shadow:0 22px 50px rgba(16,35,27,.22);position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(228,194,108,.2)}
+.header-logo img{width:82px;height:82px;object-fit:contain;border-radius:18px;background:#0f2a20;border:1px solid var(--admin-gold)}
+.header h1{font-family:Georgia,Times New Roman,serif;font-size:34px;line-height:1.05;margin:0 0 8px;letter-spacing:0}
+.header p{color:#d9d1c2;font-size:15px}
+.admin-kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#e1bd65;font-weight:900;margin-bottom:8px}
+.header-main{flex:1;min-width:0;position:relative;z-index:1}
+.toolbar{background:#fff;border:1px solid var(--admin-line);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(39,31,18,.08);align-items:center}
+.search{border-radius:12px;border-color:#d8d0c2;background:#fbf8f2}
+.search:focus{border-color:var(--admin-gold);box-shadow:0 0 0 4px rgba(201,150,63,.16)}
+button{border-radius:12px;font-weight:800}
+.primary{background:linear-gradient(180deg,#1b4a38,#102f23);color:#fff;border:1px solid #0d241b}
+.secondary{background:#f3ede3;color:#173426;border:1px solid #ded4c4}
+.danger{background:#fff1ed;color:#a33626;border:1px solid #f0c1b7}
+.edit{background:#eef6f1;color:#175b3d;border:1px solid #c7decf}
+.sync-status{width:100%;font-weight:800;font-size:12px;margin:2px 4px 0}
+.sync-status.ok{color:#0c7a4b}.sync-status.err{color:#a33626}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#fff;border-color:var(--admin-line);border-radius:18px;padding:18px;box-shadow:0 12px 28px rgba(39,31,18,.07);position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;right:-26px;top:-30px;width:82px;height:82px;border-radius:50%;background:rgba(201,150,63,.1)}
+.stat b{font-size:32px;color:var(--admin-green);font-family:Georgia,Times New Roman,serif}
+.stat span{text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--admin-muted)}
+.prize-panel,.table-wrap{border-color:var(--admin-line);border-radius:20px;box-shadow:0 14px 34px rgba(39,31,18,.08)}
+.prize-panel{padding:20px;background:#fff}
+.prize-head h3{font-family:Georgia,Times New Roman,serif;font-size:24px;color:var(--admin-green)}
+.prize-count select{border-color:#d8d0c2;border-radius:12px;background:#fbf8f2}
+.winner-card{border-radius:15px;border-color:#eadfce;background:#fbf8f2}
+.winner-card:nth-child(1){background:linear-gradient(90deg,#fff5d8,#fff);border-color:#dfb35c}
+.winner-card:nth-child(2){background:#f6f7f5}.winner-card:nth-child(3){background:#fff3e8}
+.winner-name{font-size:16px}.winner-weight{color:#8a672f}
+th{background:#fbf8f2;color:#746b5c;letter-spacing:.08em}
+td{border-color:#eee7dc}
+td.no{color:#8a672f;font-weight:900}
+td.actions{width:340px}
+.actions button{border-radius:10px;padding:10px 13px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.check-panel{display:inline-flex;align-items:center;gap:6px;margin-right:5px}
+.check-copy{display:none}
+.action-grid{display:inline-flex;gap:5px}
+.box{border-radius:20px;border:1px solid var(--admin-line);box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.field label{color:#36463b}.field input{border-color:#d8d0c2;border-radius:12px;background:#fbf8f2}
+.field input:focus{outline:0;border-color:var(--admin-gold);box-shadow:0 0 0 4px rgba(201,150,63,.16)}
+@media(max-width:760px){
+  .container{padding:10px}
+  .header{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start;gap:14px;border-radius:0 0 22px 22px;padding:18px}
+  .header::after{right:-170px;top:-150px}
+  .header-logo img{width:72px;height:72px;border-radius:16px}
+  .header-main{min-width:0}
+  .admin-kicker{font-size:10px;letter-spacing:.12em;line-height:1.4;margin-bottom:6px}
+  .header h1{font-size:30px;line-height:1.02;margin-bottom:8px}
+  .header p{font-size:13px;line-height:1.5;max-width:100%}
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:420px){
+  .header{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:16px}
+  .header-logo img{width:60px;height:60px;border-radius:14px}
+  .admin-kicker{font-size:9px;letter-spacing:.08em}
+  .header h1{font-size:27px}
+  .header p{font-size:12px}
+}
+@media(max-width:700px){
+  tbody{gap:12px}
+  .toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px}
+  .toolbar .search{grid-column:1/-1}
+  .toolbar button{width:100%;padding:11px 6px;font-size:11px;line-height:1.15;min-height:44px;white-space:normal}
+  .sync-status{grid-column:1/-1;margin:2px 0 0;text-align:left;font-size:11px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:14px}
+  .stat{display:block;text-align:center;min-height:86px;padding:13px 6px;border-radius:16px}
+  .stat b{display:block;font-size:30px;line-height:1;margin-bottom:8px;order:initial}
+  .stat span{display:block;font-size:10px;line-height:1.35;order:initial;max-width:none}
+  tr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px;padding:14px;border-radius:18px}
+  td.no{grid-column:1;grid-row:1;align-self:start;width:52px;min-width:0;max-width:none}
+  td:nth-child(2){grid-column:2;grid-row:1;margin:0;font-size:16px}
+  td:nth-child(3){grid-column:1/-1;margin:0;font-size:13px}
+  td.nominasi{grid-column:1/-1;margin:4px 0 0;font-size:13px}
+  td.hadir-cell{grid-column:1/-1;margin-top:4px}
+  td.actions{grid-column:1/-1;display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+  .actions button{width:100%;min-width:0;margin:0;padding:10px 6px;min-height:40px;border-radius:11px;font-size:12px;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:normal}
+  .actions .check-toggle{grid-column:1/-1;justify-self:start;width:auto;min-width:126px;padding:10px 14px;font-size:12px;white-space:nowrap}
+}
+@media(max-width:380px){
+  td.actions{grid-template-columns:1fr 1fr}
+  .actions .check-toggle{grid-column:1/-1;width:100%}
+}
+@media(max-width:700px){
+  tbody{gap:14px}
+  tr{
+    position:relative;
+    display:grid;
+    grid-template-columns:74px minmax(0,1fr);
+    gap:10px 16px;
+    padding:0 14px 16px;
+    border-radius:22px;
+    border:1px solid #ded6ca;
+    background:linear-gradient(135deg,#fff 0,#fffdf8 62%,#faf4ea 100%);
+    box-shadow:0 16px 34px rgba(38,31,20,.12);
+    overflow:hidden;
+  }
+  tr::after{
+    content:'';
+    position:absolute;
+    right:18px;
+    top:22px;
+    width:74px;
+    height:74px;
+    opacity:.18;
+    background:radial-gradient(circle at 50% 52%,transparent 0 24px,#9b7439 25px 27px,transparent 28px);
+    pointer-events:none;
+  }
+  td.no{
+    grid-column:1;
+    grid-row:1 / span 2;
+    justify-self:center;
+    width:58px;
+    height:104px;
+    min-width:0;
+    max-width:none;
+    padding:23px 0 0;
+    border-radius:0 0 18px 18px;
+    background:linear-gradient(180deg,#173a2b,#0f281e);
+    color:#fff;
+    box-shadow:0 10px 20px rgba(16,35,27,.22);
+    font-family:Georgia,Times New Roman,serif;
+    font-size:28px;
+    line-height:1;
+    text-shadow:0 2px 0 rgba(0,0,0,.28);
+  }
+  td.name-cell{
+    grid-column:2;
+    grid-row:1;
+    align-self:end;
+    margin:26px 0 0;
+    font-family:Georgia,Times New Roman,serif;
+    font-size:29px;
+    line-height:1.05;
+    color:#10231b;
+    word-break:break-word;
+  }
+  td.desa-cell{
+    grid-column:2;
+    grid-row:2;
+    margin:0;
+    color:#555d56;
+    font-size:15px;
+    line-height:1.35;
+  }
+  td.desa-cell::before{content:'Alamat : ';color:#9b7439;font-weight:800}
+  td.kode-cell{
+    grid-column:1/-1;
+    margin:0;
+    font-family:ui-monospace,Consolas,monospace;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:.06em;
+    color:#6b4a15;
+  }
+  td.kode-cell::before{content:'Kode Tiket: ';font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#6f746d;font-size:13px;font-weight:800;margin-right:6px}
+  td.nominasi{
+    grid-column:1/-1;
+    margin:12px 0 0;
+    padding-top:14px;
+    border-top:1px solid #ebe2d6;
+    color:#2d332f;
+    font-family:Georgia,Times New Roman,serif;
+    font-size:18px;
+  }
+  td.nominasi::before{content:'Berat Ikan: ';font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#6f746d;font-size:14px;font-weight:800;margin-right:8px}
+  td.hadir-cell{grid-column:1/-1;margin:0}
+  .badge-hadir,.badge-belum{
+    padding:9px 15px;
+    border-radius:999px;
+    font-size:15px;
+    font-weight:900;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.65);
+  }
+  td.actions{
+    grid-column:1/-1;
+    display:block;
+    width:100%;
+    margin-top:8px;
+  }
+  .check-panel{
+    display:grid;
+    grid-template-columns:1fr minmax(126px,.72fr);
+    align-items:center;
+    gap:12px;
+    margin:0 0 12px;
+    padding:12px;
+    border:1px solid #ded4c4;
+    border-radius:16px;
+    background:rgba(255,250,241,.75);
+  }
+  .check-copy{display:block;border-left:3px solid #d0b884;padding-left:12px}
+  .check-copy b{
+    display:block;
+    font-family:Georgia,Times New Roman,serif;
+    font-size:18px;
+    color:#141a16;
+    line-height:1.1;
+  }
+  .check-copy span{display:block;margin-top:3px;color:#646a65;font-size:12px}
+  .actions .check-toggle{
+    grid-column:auto;
+    justify-self:stretch;
+    width:100%;
+    min-width:0;
+    min-height:52px;
+    padding:12px 14px;
+    border-radius:13px;
+    background:linear-gradient(180deg,#1a4634,#0f2b20);
+    color:#fff;
+    border:1px solid #0b2018;
+    font-size:14px;
+    font-weight:900;
+    white-space:nowrap;
+    box-shadow:0 8px 17px rgba(16,35,27,.22);
+  }
+  .action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .action-grid button{
+    width:100%;
+    min-width:0;
+    min-height:54px;
+    margin:0;
+    border-radius:14px;
+    font-size:15px;
+    font-family:Georgia,Times New Roman,serif;
+    font-weight:900;
+    white-space:nowrap;
+  }
+}
+@media(max-width:390px){
+  tr{grid-template-columns:62px minmax(0,1fr);gap:9px 13px}
+  .toolbar{gap:6px}
+  .toolbar button{font-size:10px;padding:10px 4px}
+  .stats{gap:6px}
+  .stat{min-height:80px;padding:12px 4px}
+  .stat b{font-size:27px}
+  .stat span{font-size:9px;letter-spacing:.04em}
+  td.no{width:52px;height:92px;font-size:25px}
+  td.name-cell{font-size:25px}
+  .check-panel{grid-template-columns:minmax(0,1fr) minmax(118px,.82fr);gap:9px;padding:10px}
+  .check-copy{padding-left:9px}
+  .check-copy b{font-size:16px}
+  .check-copy span{font-size:11px}
+  .actions .check-toggle{min-height:48px;padding:10px 8px;font-size:12px}
+  .action-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .action-grid button{min-height:50px;padding:9px 5px;font-size:13px}
+}
+@media(max-width:620px){
+  #kuponModal{
+    align-items:flex-start;
+    justify-content:center;
+    overflow-y:auto;
+    padding:10px;
+  }
+  #kuponModal .coupon-wrap{
+    width:100%;
+    max-width:390px;
+    margin:0 auto;
+    padding:9px;
+    border-radius:20px;
+    background:#10281d;
+    box-shadow:0 16px 42px rgba(0,0,0,.32);
+  }
+  #kuponModal .coupon{
+    border-radius:16px;
+    padding:14px 14px 0;
+    overflow:hidden;
+  }
+  #kuponModal .coupon::before,
+  #kuponModal .coupon::after{
+    display:none;
+  }
+  #kuponModal .coupon .c-ornament{
+    background:
+      radial-gradient(circle at 90% 4%,rgba(202,151,68,.18) 0 2px,transparent 3px) 0 0/12px 12px,
+      linear-gradient(140deg,rgba(16,40,29,.96) 0 20%,transparent 20.2%);
+  }
+  #kuponModal .coupon .c-ornament::after{
+    height:44px;
+    border-radius:18px 18px 0 0;
+  }
+  #kuponModal .coupon .c-logo{
+    width:76px;
+    height:76px;
+    border-radius:14px;
+    margin-bottom:10px;
+  }
+  #kuponModal .coupon .c-event{
+    font-size:10px;
+    letter-spacing:.18em;
+    gap:9px;
+  }
+  #kuponModal .coupon .c-event::before,
+  #kuponModal .coupon .c-event::after{
+    width:24px;
+  }
+  #kuponModal .coupon .c-title{
+    font-size:29px;
+    line-height:1.02;
+    margin:8px 0 8px;
+  }
+  #kuponModal .coupon .c-sub{
+    font-size:13px;
+    line-height:1.35;
+    margin-bottom:14px;
+  }
+  #kuponModal .coupon .c-number-card{
+    width:100%;
+    border-radius:15px;
+    padding:12px 12px 13px;
+  }
+  #kuponModal .coupon .c-number-label{
+    font-size:9px;
+    letter-spacing:.2em;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  #kuponModal .coupon .c-number-label::before,
+  #kuponModal .coupon .c-number-label::after{
+    width:25px;
+  }
+  #kuponModal .coupon .c-number{
+    font-size:58px;
+    letter-spacing:.02em;
+  }
+  #kuponModal .coupon .c-details{
+    margin-top:10px;
+    padding:14px;
+    border-radius:15px;
+  }
+  #kuponModal .coupon .c-row{
+    grid-template-columns:40px minmax(0,1fr);
+    gap:11px;
+  }
+  #kuponModal .coupon .c-row+.c-row{
+    margin-top:12px;
+    padding-top:12px;
+  }
+  #kuponModal .coupon .c-icon{
+    width:38px;
+    height:38px;
+    font-size:18px;
+  }
+  #kuponModal .coupon .c-label{
+    font-size:10px;
+    letter-spacing:.16em;
+    margin-bottom:4px;
+  }
+  #kuponModal .coupon .c-value{
+    font-size:18px;
+    line-height:1.18;
+  }
+  #kuponModal .coupon .c-note{
+    display:block;
+    margin-top:13px;
+    padding:11px 12px;
+    border-radius:11px;
+    font-size:12px;
+    line-height:1.35;
+  }
+  #kuponModal .coupon .c-foot{
+    height:34px;
+    margin:14px -14px 0;
+  }
+  #kuponModal .kupon-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:10px;
+    padding:0;
+  }
+  #kuponModal .kupon-actions button{
+    min-height:46px;
+    padding:11px 10px;
+    border-radius:12px;
+    font-size:14px;
+    box-shadow:none;
+  }
+}
+@media(max-width:360px){
+  #kuponModal .coupon .c-title{font-size:25px}
+  #kuponModal .coupon .c-number{font-size:50px}
+  #kuponModal .coupon .c-value{font-size:16px}
+  #kuponModal .kupon-actions{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
     <div class="header-logo"><img src="asset/logo.png" alt="Logo"></div>
-    <div>
+    <div class="header-main">
+      <div class="admin-kicker">Dashboard Admin Event</div>
       <h1>Lomba Mancing Danau</h1>
-      <p>Buper Munjuluhur - Karang Banjar</p>
+      <p>Kelola peserta, tiket antrian, dan nominasi juara dari satu panel operasional.</p>
     </div>
   </div>
 
   <div class="toolbar">
     <input id="search" class="search" placeholder="Cari nama, desa, atau nomor..." autocomplete="off">
     <button class="primary" onclick="openAdd()">+ Tambah Peserta</button>
-    <button class="secondary" onclick="resetData()">Reset Data Awal</button>
+    <button class="secondary" onclick="resetData()">Muat Ulang Data</button>
+    <button class="secondary" onclick="openPassword()">Ganti Password</button>
     <button class="danger" onclick="clearData()">Kosongkan Data</button>
-    <div id="syncStatus" class="sync-status">Menghubungkan ke Notion…</div>
+    <button class="secondary" onclick="doLogout()">Keluar</button>
+    <div id="syncStatus" class="sync-status">Menghubungkan ke Notion...</div>
   </div>
 
   <div class="stats">
-    <div class="stat"><b id="total">0</b><span>Total data</span></div>
-    <div class="stat"><b id="shown">0</b><span>Hasil pencarian</span></div>
-    <div class="stat"><b id="lastNo">0</b><span>Nomor terbesar</span></div>
+    <div class="stat"><b id="total">0</b><span>Total Peserta</span></div>
+    <div class="stat"><b id="hadir">0</b><span>Sudah hadir</span></div>
+    <div class="stat"><b id="belumHadir">0</b><span>Belum hadir</span></div>
   </div>
 
   <div class="prize-panel">
@@ -250,9 +661,23 @@ tr.winner-row td.no{background:#f59e0b}
     <div id="winners" class="winners"></div>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" id="pesertaTable">
+    <div class="mobile-filter">
+      <label>Filter kehadiran</label>
+      <select id="filterHadirMobile" onchange="setFilterSelect(this.value)">
+        <option value="">Semua</option>
+        <option value="yes">✓ Hadir</option>
+        <option value="no">○ Belum</option>
+      </select>
+    </div>
     <table>
-      <thead><tr><th>No.</th><th>Nama</th><th>Desa / Wilayah</th><th>Nominasi</th><th>Aksi</th></tr></thead>
+      <thead><tr><th>No.</th><th>Nama</th><th>Desa / Wilayah</th><th>Kode Tiket</th><th>Nominasi</th><th>Hadir</th><th class="th-aksi">Aksi
+        <select id="filterHadir" class="filter-select" onchange="setFilterSelect(this.value)">
+          <option value="">Semua</option>
+          <option value="yes">✓ Hadir</option>
+          <option value="no">○ Belum</option>
+        </select>
+      </th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
     <div id="empty" class="empty" style="display:none">Data tidak ditemukan.</div>
@@ -283,41 +708,40 @@ tr.winner-row td.no{background:#f59e0b}
     <div class="coupon" id="kuponContent"></div>
     <div class="kupon-actions">
       <button class="secondary" onclick="closeKupon()">Tutup</button>
-      <button class="primary" onclick="printKupon()">🖨 Cetak Kupon</button>
+      <button class="primary" onclick="downloadKupon()">⬇ Download Tiket</button>
+    </div>
+  </div>
+</div>
+
+<div id="passwordModal" class="modal">
+  <div class="box">
+    <h2>Ganti Password</h2>
+    <div class="field"><label>Password Lama</label><input id="oldPasswordInput" type="password"></div>
+    <div class="field"><label>Password Baru</label><input id="newPasswordInput" type="password"></div>
+    <div class="field"><label>Ulangi Password Baru</label><input id="confirmPasswordInput" type="password"></div>
+    <div class="modal-actions">
+      <button class="secondary" onclick="closePassword()">Batal</button>
+      <button class="primary" onclick="savePassword()">Simpan</button>
     </div>
   </div>
 </div>
 
 <script>
-const INITIAL_DATA = [{"no": 1, "nama": "Nur sodik", "desa": "Sumingkir"}, {"no": 2, "nama": "Pandu Argawinata", "desa": "Stabelan"}, {"no": 3, "nama": "Luvana Ardiansyah", "desa": "Klapasawit"}, {"no": 4, "nama": "Kaiman", "desa": "Sumingkir"}, {"no": 5, "nama": "Odi", "desa": "Sumingkir"}, {"no": 6, "nama": "Yono", "desa": "Lemah meteng"}, {"no": 7, "nama": "Supri", "desa": "Lemah meteng"}, {"no": 8, "nama": "Nento", "desa": "Lemah meteng"}, {"no": 9, "nama": "Riono", "desa": "Lemah meteng"}, {"no": 10, "nama": "Uung item", "desa": "Karang manyar"}, {"no": 11, "nama": "Samin gondrong", "desa": "Karang manyar"}, {"no": 12, "nama": "Yuli Suwung", "desa": "Karang Manyar"}, {"no": 13, "nama": "Pak Jari", "desa": "Patemon"}, {"no": 14, "nama": "eka", "desa": "mewek"}, {"no": 15, "nama": "silo", "desa": "mewek"}, {"no": 16, "nama": "subuh", "desa": "karang banjar"}, {"no": 17, "nama": "arman", "desa": "karang banjar"}, {"no": 18, "nama": "Papih jafar", "desa": "karangklesem"}, {"no": 19, "nama": "Bos didon", "desa": "penaruban"}, {"no": 20, "nama": "Febri", "desa": "penaruban"}, {"no": 21, "nama": "Gayuh", "desa": "penaruban"}, {"no": 22, "nama": "Vian", "desa": "penaruban"}, {"no": 23, "nama": "indra", "desa": "peniron"}, {"no": 24, "nama": "agus", "desa": "peniron"}, {"no": 25, "nama": "wuwun", "desa": "peniron"}, {"no": 26, "nama": "ozan", "desa": "peniron"}, {"no": 27, "nama": "imam", "desa": "kajongan"}, {"no": 28, "nama": "yono", "desa": "kuncen"}, {"no": 29, "nama": "sono", "desa": "kuncen"}, {"no": 30, "nama": "budi gundul", "desa": "karang banjar"}, {"no": 31, "nama": "novan", "desa": "kuncen"}, {"no": 32, "nama": "mas taat", "desa": "kuncen"}, {"no": 33, "nama": "dion", "desa": "bancar"}, {"no": 34, "nama": "mamik", "desa": "karangbanjar"}, {"no": 35, "nama": "triono", "desa": "karangsari"}, {"no": 36, "nama": "saban", "desa": "karangsari"}, {"no": 37, "nama": "agus", "desa": "karangsari"}, {"no": 38, "nama": "ade", "desa": "jompo"}, {"no": 39, "nama": "doni papih jafar", "desa": "karnglesem"}, {"no": 40, "nama": "satrio", "desa": "karangbanjar"}, {"no": 41, "nama": "anang", "desa": "karangbanjar"}, {"no": 42, "nama": "bangun", "desa": "karangbanjar"}, {"no": 43, "nama": "iko", "desa": "jompo"}, {"no": 44, "nama": "juki", "desa": "beji"}, {"no": 45, "nama": "bakhtiar syadzqli", "desa": "kedungunter bms"}, {"no": 46, "nama": "galank sasmita", "desa": "pbg wetan"}, {"no": 47, "nama": "iqbal", "desa": "karngbanjar"}, {"no": 48, "nama": "Sugeng", "desa": "karangjati"}, {"no": 49, "nama": "Joriman", "desa": "karangjati"}, {"no": 50, "nama": "Dias", "desa": "bolang hair"}, {"no": 51, "nama": "jatno", "desa": "bolang hair"}, {"no": 52, "nama": "fadil", "desa": "bolang hair"}, {"no": 53, "nama": "krisjon", "desa": "bolang hair"}, {"no": 54, "nama": "agung", "desa": "bolang hair"}, {"no": 55, "nama": "rido", "desa": "bolang hair"}, {"no": 56, "nama": "mas indra", "desa": "bolang hair"}, {"no": 57, "nama": "Fildan", "desa": "bolang hair"}, {"no": 58, "nama": "Apit", "desa": "bolang hair"}, {"no": 59, "nama": "david", "desa": "munjul sabrang"}, {"no": 60, "nama": "toni", "desa": "munjul sabrang"}, {"no": 61, "nama": "bondan", "desa": "meri"}, {"no": 62, "nama": "rico", "desa": "penaruban"}, {"no": 63, "nama": "Triono", "desa": "Karangbanjar"}, {"no": 64, "nama": "tian", "desa": "munjul sabrang"}, {"no": 65, "nama": "kukuh andri", "desa": "limbangan"}, {"no": 66, "nama": "sugi 1", "desa": "kr banjar"}, {"no": 67, "nama": "sugi 2", "desa": "kr banjar"}, {"no": 68, "nama": "marko", "desa": "kr banjar"}, {"no": 69, "nama": "riski", "desa": "kr klesem"}, {"no": 70, "nama": "ande", "desa": "kr banjar"}, {"no": 71, "nama": "kale", "desa": "kr banjar"}, {"no": 72, "nama": "yakul", "desa": "kr banjar"}, {"no": 73, "nama": "diki", "desa": "kr banjar"}, {"no": 74, "nama": "sumar", "desa": "kr banjar"}, {"no": 75, "nama": "yitno", "desa": "karangbanjar"}, {"no": 76, "nama": "dani", "desa": "karangbanjar"}, {"no": 77, "nama": "avil", "desa": "karangbanjar"}, {"no": 78, "nama": "fian", "desa": "karangbanjar"}, {"no": 79, "nama": "andi", "desa": "karangbanjar"}, {"no": 80, "nama": "kaji warno", "desa": "berobot"}, {"no": 81, "nama": "pak turip", "desa": "lemah meteng"}, {"no": 82, "nama": "pak suti / saryun", "desa": "lemah meteng"}, {"no": 83, "nama": "bangkit", "desa": "lemah meteng"}, {"no": 84, "nama": "sinur", "desa": "lemah meteng"}, {"no": 85, "nama": "topan", "desa": "berobot"}, {"no": 86, "nama": "bagyo", "desa": "berobot"}, {"no": 87, "nama": "harianto", "desa": "bolang hair"}, {"no": 88, "nama": "redi", "desa": "bandingan"}, {"no": 89, "nama": "edun", "desa": "arsantaka"}, {"no": 90, "nama": "dabeng", "desa": "arsantaka"}, {"no": 91, "nama": "sutri", "desa": "Kutasari"}, {"no": 92, "nama": "fian uce", "desa": "kr banjar"}, {"no": 93, "nama": "wahyu", "desa": "kr banjar"}, {"no": 94, "nama": "rafka", "desa": "wirasana"}, {"no": 95, "nama": "bung tomo", "desa": "karangbanjar"}, {"no": 96, "nama": "pak taryo", "desa": "kr banjar"}, {"no": 97, "nama": "bowo", "desa": "kuncen"}, {"no": 98, "nama": "faisal 1", "desa": "pagedangan"}, {"no": 99, "nama": "faisal 2", "desa": "pagedangan"}, {"no": 100, "nama": "Ipul", "desa": "galuh"}, {"no": 101, "nama": "Kukuh noval", "desa": "kutasari"}, {"no": 102, "nama": "Pak kambal", "desa": "wirasana"}, {"no": 103, "nama": "Ugi", "desa": "wirasana"}, {"no": 104, "nama": "Wahyu belong", "desa": "karanggambas"}, {"no": 105, "nama": "Sinur1", "desa": "selinga"}, {"no": 106, "nama": "Sinur2", "desa": "selinga"}, {"no": 107, "nama": "Marni", "desa": "kuncen"}, {"no": 108, "nama": "Ato", "desa": "babakan"}, {"no": 109, "nama": "Dani dewantah", "desa": "kr kemojing"}, {"no": 110, "nama": "Sarif mahardika", "desa": "kr kemojing"}, {"no": 111, "nama": "Wili", "desa": "meri"}, {"no": 112, "nama": "Juni", "desa": "meri"}, {"no": 113, "nama": "Anip", "desa": "kr jambe"}, {"no": 114, "nama": "Budi", "desa": "kr jambe"}, {"no": 115, "nama": "Nawang", "desa": "babakan"}, {"no": 116, "nama": "Anto", "desa": "kuncen"}, {"no": 117, "nama": "Damas azrial", "desa": "purbalingga lor"}, {"no": 118, "nama": "Dimas azrial", "desa": "purbalingga lor"}, {"no": 119, "nama": "Mbah suyit", "desa": "kr banjar"}, {"no": 120, "nama": "Solihin", "desa": "beji"}, {"no": 121, "nama": "Toni", "desa": "Karangbanjar"}, {"no": 122, "nama": "Sugeng", "desa": "limbangan"}, {"no": 123, "nama": "Hamdi", "desa": "padamara"}, {"no": 124, "nama": "Hamdi", "desa": "padamara"}, {"no": 125, "nama": "Hamdi", "desa": "padamara"}, {"no": 126, "nama": "Vikri", "desa": "limbangan"}, {"no": 127, "nama": "Sarif", "desa": "wiranaya"}, {"no": 128, "nama": "Lukman fadil", "desa": "pengadegan"}, {"no": 129, "nama": "Lutfi 1", "desa": "gombong , belik"}, {"no": 130, "nama": "Lutfi 2", "desa": "gombong,belik"}, {"no": 131, "nama": "Pupung", "desa": "karangbanjar"}, {"no": 132, "nama": "Oza isnandi septian", "desa": "jompo,kalimanah"}, {"no": 133, "nama": "Rendy", "desa": "lemahmeteng"}, {"no": 134, "nama": "Eko", "desa": "lemahmeteng"}, {"no": 135, "nama": "Ali imron", "desa": "karangreja"}, {"no": 136, "nama": "Tofik hidayah", "desa": "karangreja"}, {"no": 137, "nama": "Soim", "desa": "mutiara purwokerto"}, {"no": 138, "nama": "Rohmat", "desa": "mutiara purwokerto"}, {"no": 139, "nama": "Daryoto", "desa": "karang reja"}, {"no": 140, "nama": "Wagimin", "desa": "karang reja"}, {"no": 141, "nama": "Gono", "desa": "sumingkir"}, {"no": 142, "nama": "Inung", "desa": "kuncen"}, {"no": 143, "nama": "wawan", "desa": "karangjambe"}, {"no": 144, "nama": "eko", "desa": "krang jambe"}, {"no": 145, "nama": "manto", "desa": "kr jamber"}, {"no": 146, "nama": "Aziz", "desa": "penambongan"}, {"no": 147, "nama": "Kang rasmin", "desa": "mangli"}, {"no": 148, "nama": "Ayan", "desa": "sumingkir"}, {"no": 149, "nama": "Azam", "desa": "kali gondang"}, {"no": 150, "nama": "Andes", "desa": "kali gondang"}, {"no": 151, "nama": "Masrih", "desa": "Kradenan"}, {"no": 152, "nama": "Sitri", "desa": "Kradenan"}, {"no": 153, "nama": "Satria", "desa": "kradenan"}, {"no": 154, "nama": "Iksan", "desa": "kradenan"}, {"no": 155, "nama": "Andi", "desa": "kradenan"}, {"no": 156, "nama": "Wiwit", "desa": "kradenan"}, {"no": 157, "nama": "Rasiman", "desa": "kutasari"}, {"no": 158, "nama": "Sipon", "desa": "kuncen"}, {"no": 159, "nama": "Muhadi", "desa": "sumingkir"}, {"no": 160, "nama": "Dimin", "desa": "karangbanjar"}, {"no": 161, "nama": "aplil Priyanto", "desa": "Limbangan"}, {"no": 162, "nama": "Syukur hidayat", "desa": "Limbangan"}, {"no": 163, "nama": "carim", "desa": "limbangan"}, {"no": 164, "nama": "Dholy", "desa": "Munjul"}, {"no": 165, "nama": "Andra", "desa": "kr klesem"}, {"no": 166, "nama": "Pak taryo", "desa": "kr manyar"}, {"no": 167, "nama": "Adryan", "desa": "ump dukuh waluh"}, {"no": 168, "nama": "Ghatan", "desa": "ump dukuh waluh"}, {"no": 169, "nama": "Tangguh", "desa": "ump dukuh waluh"}, {"no": 170, "nama": "Darwiz", "desa": "ump dukuh waluh"}, {"no": 171, "nama": "Pepeng", "desa": "ump dukuh waluh"}, {"no": 172, "nama": "Aying", "desa": "kr banjar"}, {"no": 173, "nama": "Mr Suryadi", "desa": "karangsempu"}, {"no": 174, "nama": "Reza kambing 1", "desa": "punggawa"}, {"no": 175, "nama": "Reza kambing 2", "desa": "punggawa"}, {"no": 176, "nama": "Evan", "desa": "kuncen"}, {"no": 177, "nama": "Dika", "desa": "kr sempu"}, {"no": 178, "nama": "Dirin", "desa": "kr sempu"}, {"no": 179, "nama": "Wandi", "desa": "kr sempu"}, {"no": 180, "nama": "Salam", "desa": "walik"}, {"no": 181, "nama": "Ritno", "desa": "kr sempu"}, {"no": 182, "nama": "Yatin 1", "desa": "kuncen"}, {"no": 183, "nama": "Yatin 2", "desa": "kuncen"}, {"no": 184, "nama": "Dirman wasit", "desa": "wirasana"}, {"no": 185, "nama": "Fikri", "desa": "penaruban"}, {"no": 186, "nama": "Aldi pamungkas", "desa": "penaruban"}, {"no": 187, "nama": "Alin 1", "desa": "kali kabong"}, {"no": 188, "nama": "Alin 2", "desa": "kalo kabong"}, {"no": 189, "nama": "Said agil", "desa": "pagrandong mrebet"}, {"no": 190, "nama": "Kujo", "desa": "munjul"}, {"no": 191, "nama": "Guteng", "desa": "munjul"}, {"no": 192, "nama": "Wiyatno", "desa": "kalongan"}, {"no": 193, "nama": "Sipur", "desa": "munjul"}, {"no": 194, "nama": "Slamet", "desa": "Beji"}, {"no": 195, "nama": "Basirun", "desa": "Sambeng Kulon"}, {"no": 196, "nama": "Wahyu", "desa": "Krbnjar"}, {"no": 197, "nama": "Ito", "desa": "krbnjar"}, {"no": 198, "nama": "Tofik", "desa": "Tangkisan mrebet"}, {"no": 199, "nama": "Asep", "desa": "Karangbanjar"}, {"no": 200, "nama": "Sunardi", "desa": "pbg lor"}, {"no": 201, "nama": "Ahmad khoerudin", "desa": "kalapacung"}, {"no": 202, "nama": "Syafi", "desa": "bolang hair"}, {"no": 203, "nama": "Kang bowo", "desa": "limbangan"}, {"no": 204, "nama": "Kang rustman", "desa": "limbangan"}, {"no": 205, "nama": "Mas heri", "desa": "limbangan"}, {"no": 206, "nama": "Eki riyanto", "desa": "karangmanyar"}, {"no": 207, "nama": "Irman", "desa": "kr banjar"}, {"no": 208, "nama": "Budi yuwono", "desa": "lambur mrebet"}, {"no": 209, "nama": "Aenur", "desa": "keponggok"}, {"no": 210, "nama": "Vivik", "desa": "Slinga"}, {"no": 211, "nama": "Adi", "desa": "Blater"}, {"no": 212, "nama": "Drajat", "desa": "krbanjar"}, {"no": 213, "nama": "Bento junior", "desa": "wirasana"}, {"no": 214, "nama": "Dedi", "desa": "karangsempu"}, {"no": 215, "nama": "nurul margiono", "desa": "karangklesem"}, {"no": 216, "nama": "Febi megianto", "desa": "kaligondang"}, {"no": 217, "nama": "Fika bahirul", "desa": "kaligondang"}, {"no": 218, "nama": "Ragil", "desa": "dermaji"}, {"no": 219, "nama": "Afid", "desa": "karangreja"}, {"no": 220, "nama": "Roza setiardi", "desa": "kajongan"}, {"no": 221, "nama": "Monika Febriani", "desa": "kajongan"}, {"no": 222, "nama": "Birin/Arkan", "desa": "kuncen"}, {"no": 223, "nama": "Dede", "desa": "Kuncen"}, {"no": 224, "nama": "Mahril", "desa": "Kuncen"}, {"no": 225, "nama": "Rois", "desa": "lemah meteng"}, {"no": 226, "nama": "Wagirin", "desa": "kr reja ,kdung jampang"}, {"no": 227, "nama": "Hamdi 4", "desa": "padamara"}, {"no": 228, "nama": "Muslihat", "desa": "bojongsari"}, {"no": 229, "nama": "Sahum", "desa": "munjuluhur"}, {"no": 230, "nama": "Supono", "desa": "kembaran kulon"}, {"no": 231, "nama": "Wirya", "desa": "bobotsari"}, {"no": 232, "nama": "Dika pratama", "desa": "kembaran kulon"}, {"no": 233, "nama": "Toro bayu 1", "desa": "karangbanjar"}, {"no": 234, "nama": "Toro bayu 2", "desa": "karangbanjar"}, {"no": 235, "nama": "Toro bayu 3", "desa": "karangbanjar"}, {"no": 236, "nama": "Agus 1", "desa": "munjul"}, {"no": 237, "nama": "Agus 2", "desa": "munjul) (-30"}, {"no": 238, "nama": "Eko budiman", "desa": "kalimanah"}, {"no": 239, "nama": "Arif", "desa": "kalimanah"}, {"no": 240, "nama": "Emen", "desa": "beji"}, {"no": 241, "nama": "Pak supri", "desa": "sayangan"}, {"no": 242, "nama": "Wiwit", "desa": "karangbanjar"}, {"no": 243, "nama": "Nanang", "desa": "Lamuk"}, {"no": 244, "nama": "Safrudin", "desa": "Munjuluhur"}, {"no": 245, "nama": "Epik", "desa": "Munjuluhur"}, {"no": 246, "nama": "Muslihun", "desa": "karangtengil"}, {"no": 247, "nama": "Chaerul anwar", "desa": "gang panca"}, {"no": 248, "nama": "Iyut", "desa": "karangbanjar"}, {"no": 249, "nama": "Andi", "desa": "renan"}, {"no": 250, "nama": "Andi", "desa": "slinga"}, {"no": 251, "nama": "Rano", "desa": "karangsempu"}, {"no": 252, "nama": "Anto", "desa": "karangsempu"}, {"no": 253, "nama": "Waryo", "desa": "wirasana"}, {"no": 254, "nama": "Soiman", "desa": "wirasana"}, {"no": 255, "nama": "Fardan", "desa": "karangkabur"}, {"no": 256, "nama": "Pak narto", "desa": "karangkabur"}, {"no": 257, "nama": "Himawan sirno", "desa": "munjul"}, {"no": 258, "nama": "Cahya al afasy", "desa": "bojongsari"}, {"no": 259, "nama": "Umam", "desa": "tugu gewok"}, {"no": 260, "nama": "Slamet", "desa": "Krajan,Kalongan"}, {"no": 261, "nama": "Marno", "desa": "krajan,kalongan"}, {"no": 262, "nama": "Yuli casper 1", "desa": "karangsempu"}, {"no": 263, "nama": "Yuli casper 2", "desa": "karangsempu"}, {"no": 264, "nama": "Yuli casper 3", "desa": "karangsempu"}, {"no": 265, "nama": "Yuli casper 4", "desa": "karangsempu"}, {"no": 266, "nama": "Yuli casper 5", "desa": "karangsmepu"}, {"no": 267, "nama": "Yuli casper 6", "desa": "karangsempu"}, {"no": 268, "nama": "Yuli casper 7", "desa": "karangsempu"}, {"no": 269, "nama": "Sidiq", "desa": "karang duren bbs"}, {"no": 270, "nama": "Alfi", "desa": "carang manggang"}, {"no": 271, "nama": "Ibnu", "desa": "carang manggang"}, {"no": 272, "nama": "Dwi wahyun priwandani", "desa": "kaligondang"}];
 const STORAGE_KEY='pesertaSudahMembayar_v1';
-const CLEAR_KEY='pesertaKosong_v1';
 const API='api/peserta';
-let data=loadLocal(), filtered=[], currentPage=1, editingNo=null, offline=false;
+let data=loadLocal(), filtered=[], currentPage=1, editingNo=null, offline=false, currentFilter='';
 const pageSize=20;
+function sortByNo(rows){return rows.sort((a,b)=>(Number(a.no)||0)-(Number(b.no)||0))}
 
 function loadLocal(){
   try{
-    const cleared=localStorage.getItem(CLEAR_KEY);
-    if(cleared==='1') return [];
-
     const saved=localStorage.getItem(STORAGE_KEY);
-    if(!saved) return structuredClone(INITIAL_DATA);
-
-    const parsed=JSON.parse(saved);
-
-    // Jangan biarkan data kosong/corrupt membuat tabel menjadi 0.
-    // Jika localStorage kosong atau rusak, otomatis gunakan 272 data awal.
-    if(!Array.isArray(parsed) || parsed.length===0) {
-      localStorage.removeItem(STORAGE_KEY);
-      return structuredClone(INITIAL_DATA);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      if(Array.isArray(parsed)&&parsed.length) return sortByNo(parsed);
     }
-
-    return parsed;
-  }catch(e){
-    localStorage.removeItem(STORAGE_KEY);
-    return structuredClone(INITIAL_DATA);
-  }
+  }catch(e){}
+  return [];
 }
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
 function setStatus(msg,ok){
@@ -330,7 +754,7 @@ async function init(){
     if(res.ok){
       const rows=await res.json();
       if(Array.isArray(rows)&&rows.length){
-        data=rows.map(r=>({no:r.no,nama:r.nama,desa:r.desa,nominasi:r.nominasi,_pageId:r.pageId}));
+        data=sortByNo(rows.map(r=>({no:r.no,nama:r.nama,desa:r.desa,nominasi:r.nominasi,checked:!!r.checked,kode:r.kode,_pageId:r.pageId})));
         persist();
         setStatus('Terhubung ke Notion',true);
       }else{
@@ -346,14 +770,25 @@ async function init(){
   applySearch();
 }
 function normalize(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function setFilterSelect(val){
+  currentFilter=val;
+  const a=document.getElementById('filterHadir'), b=document.getElementById('filterHadirMobile');
+  if(a) a.value=val;
+  if(b) b.value=val;
+  applySearch();
+}
 function applySearch(){
   const input=document.getElementById('search');
   const q=normalize(input.value);
+  const f=currentFilter;
   filtered=data.filter(x=>{
     const nama=normalize(x.nama);
     const desa=normalize(x.desa);
     const no=String(x.no);
-    return !q || nama.includes(q) || desa.includes(q) || no.includes(q);
+    const kode=normalize(x.kode||'');
+    const matchQ=!q || nama.includes(q) || desa.includes(q) || no.includes(q) || kode.includes(q);
+    const matchF=!f || (f==='yes'?x.checked===true:x.checked!==true);
+    return matchQ && matchF;
   });
   currentPage=1;
   render();
@@ -367,25 +802,53 @@ function render(){
     return `
     <tr class="${r?'winner-row':''}">
       <td class="no">${x.no}</td>
-      <td><strong>${escapeHtml(x.nama)}</strong>${r?`<span class="rank-badge">${rankName(r)}</span>`:''}</td>
-      <td>${escapeHtml(x.desa)}</td>
+      <td class="name-cell"><strong>${escapeHtml(x.nama)}</strong>${r?`<span class="rank-badge">${rankName(r)}</span>`:''}</td>
+      <td class="desa-cell">${escapeHtml(x.desa)}</td>
+      <td class="kode-cell">${escapeHtml(x.kode)} <button class="copy-btn" onclick="copyKode('${escapeHtml(x.kode)}',this)">📋 Copy</button></td>
       <td class="nominasi">${escapeHtml(w)}</td>
+      <td class="hadir-cell">${x.checked?`<span class="badge-hadir">✓ Hadir</span>`:`<span class="badge-belum">○ Belum</span>`}</td>
       <td class="actions">
-        <button class="edit" onclick="openEdit(${x.no})">Edit</button>
-        <button class="secondary" onclick="openKupon(${x.no})">Kupon</button>
-        <button class="danger" onclick="deleteData(${x.no})">Hapus</button>
+        <div class="check-panel">
+          <div class="check-copy"><b>Check In</b><span>${x.checked?'Sudah dilakukan':'Belum dilakukan'}</span></div>
+          <button class="check-toggle ${x.checked?'secondary':'primary checkin'}" onclick="toggleCheckin(${x.no})">${x.checked?'Batal Check In':'Check In'}</button>
+        </div>
+        <div class="action-grid">
+          <button class="edit" onclick="openEdit(${x.no})">Edit</button>
+          <button class="secondary" onclick="openKupon(${x.no})">Tiket</button>
+          <button class="danger" onclick="deleteData(${x.no})">Hapus</button>
+        </div>
       </td>
     </tr>`;
   }).join('');
   document.getElementById('empty').style.display=rows.length?'none':'block';
   document.getElementById('total').textContent=data.length;
-  document.getElementById('shown').textContent=filtered.length;
-  document.getElementById('lastNo').textContent=data.length?Math.max(...data.map(x=>x.no)):0;
+  document.getElementById('hadir').textContent=data.filter(x=>x.checked).length;
+  document.getElementById('belumHadir').textContent=data.filter(x=>!x.checked).length;
   const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
   document.getElementById('pageInfo').textContent=`Halaman ${currentPage} / ${pages}`;
   renderWinners();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+async function copyKode(kode,btn){
+  try{
+    await navigator.clipboard.writeText(kode);
+    const old=btn.textContent;
+    btn.textContent='✓ Tersalin';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('copied')},1500);
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=kode;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const old=btn.textContent;
+    btn.textContent='✓ Tersalin';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('copied')},1500);
+  }
+}
 function getRanked(){
   return data
     .map(x=>({x,w:parseFloat(x.nominasi)}))
@@ -419,35 +882,188 @@ function renderWinners(){
 function openAdd(){editingNo=null;document.getElementById('modalTitle').textContent='Tambah Peserta';document.getElementById('namaInput').value='';document.getElementById('desaInput').value='';document.getElementById('nominasiInput').value='';document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
 function openEdit(no){const x=data.find(v=>v.no===no);if(!x)return;editingNo=no;document.getElementById('modalTitle').textContent='Edit Peserta';document.getElementById('namaInput').value=x.nama;document.getElementById('desaInput').value=x.desa;document.getElementById('nominasiInput').value=x.nominasi==null?'':x.nominasi;document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
+function closeKupon(){document.getElementById('kuponModal').classList.remove('show')}
+function ticketHTML(x){
+  const nomor=String(x.no).padStart(2,'0');
+  return `
+  <div style="width:720px;max-width:100%;margin:0 auto;background:#fbf7ef;border:1px solid #ded4c4;border-radius:24px;text-align:center;color:#10281d;overflow:hidden;font-family:Inter,Arial,Helvetica,sans-serif;box-shadow:0 18px 42px rgba(0,0,0,.18);position:relative">
+    <div style="position:absolute;left:0;top:0;width:290px;height:150px;background:linear-gradient(145deg,#0b2018,#173a2b);border-bottom-right-radius:190px"></div>
+    <div style="position:absolute;left:0;top:72px;width:240px;height:58px;background:linear-gradient(145deg,#c9963f,#e4c26c);border-bottom-right-radius:160px;opacity:.85"></div>
+    <div style="position:absolute;right:0;top:0;width:210px;height:130px;background:radial-gradient(circle at 50% 50%,rgba(201,150,63,.24) 0 2px,transparent 3px) 0 0/14px 14px;opacity:.75"></div>
+    <div style="position:relative;padding:26px 34px 0">
+      <img src="asset/logo.png" alt="logo" style="width:126px;height:126px;object-fit:contain;border-radius:18px;margin:0 auto 20px;display:block;background:#10281d;border:2px solid #d9a94f;box-shadow:0 8px 20px rgba(0,0,0,.24)">
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:#9b7439;font-weight:900;margin-bottom:10px"><span style="width:50px;height:1px;background:#b78b43"></span>TICKET PESERTA<span style="width:50px;height:1px;background:#b78b43"></span></div>
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:48px;font-weight:900;line-height:1.04;margin:8px 0 10px;color:#10281d">Lomba Mancing Danau</div>
+      <div style="font-size:20px;color:#4f574f;margin-bottom:28px">Buper Munjuluhur - Karang Banjar</div>
+      <div style="width:360px;max-width:86%;margin:0 auto 0;background:#10281d;border:2px solid #c99744;border-radius:18px;padding:18px 22px 22px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.24)">
+        <div style="display:flex;align-items:center;justify-content:center;gap:18px;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#f0c978;font-weight:900;margin-bottom:10px"><span style="width:42px;height:1px;background:#c99744"></span>Nomor Peserta<span style="width:42px;height:1px;background:#c99744"></span></div>
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:96px;font-weight:900;line-height:.92;letter-spacing:.04em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.22)">${nomor}</div>
+      </div>
+      <div style="margin:0 auto 0;text-align:left;background:rgba(255,255,255,.82);border:1px solid #e6ddd0;border-radius:18px;padding:24px 28px;box-shadow:0 8px 24px rgba(0,0,0,.11)">
+        <div style="display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:center">
+          <div style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#10281d;color:#e6bb5b;border:2px solid #d6a34e;font-weight:900;font-size:22px">👤</div>
+          <div><div style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6f6b63;font-weight:800;margin-bottom:6px">Nama</div><div style="font-size:24px;line-height:1.2;font-weight:900;color:#15191a;word-break:break-word">${escapeHtml(x.nama)}</div></div>
+        </div>
+        <div style="border-top:1px dashed #cfc6b8;margin:18px 0"></div>
+        <div style="display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:center">
+          <div style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#10281d;color:#e6bb5b;border:2px solid #d6a34e;font-weight:900;font-size:22px">📍</div>
+          <div><div style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6f6b63;font-weight:800;margin-bottom:6px">Alamat</div><div style="font-size:24px;line-height:1.2;font-weight:900;color:#15191a;word-break:break-word">${escapeHtml(x.desa)}</div></div>
+        </div>
+        <div style="font-size:15px;color:#3f403d;margin-top:22px;line-height:1.5;text-align:center;background:#f1eadf;border:1px solid #e0d5c5;border-radius:12px;padding:12px 14px">ⓘ Tunjukkan kupon ini saat registrasi di lokasi.</div>
+      </div>
+    </div>
+    <div style="height:86px;margin-top:20px;background:#10281d"></div>
+  </div>`;
+}
+function ticketHTML(x){
+  const nomor=String(x.no).padStart(2,'0');
+  return `
+  <style>
+    .ticket-card-final{width:720px;max-width:100%;margin:0 auto;background:#fbf7ef;border:1px solid #ded4c4;border-radius:24px;text-align:center;color:#10281d;overflow:hidden;font-family:Inter,Arial,Helvetica,sans-serif;box-shadow:0 18px 42px rgba(0,0,0,.18);position:relative}
+    .ticket-card-final .shape-a{position:absolute;left:0;top:0;width:290px;height:150px;background:linear-gradient(145deg,#0b2018,#173a2b);border-bottom-right-radius:190px}
+    .ticket-card-final .shape-b{position:absolute;left:0;top:72px;width:240px;height:58px;background:linear-gradient(145deg,#c9963f,#e4c26c);border-bottom-right-radius:160px;opacity:.85}
+    .ticket-card-final .dots{position:absolute;right:0;top:0;width:210px;height:130px;background:radial-gradient(circle at 50% 50%,rgba(201,150,63,.24) 0 2px,transparent 3px) 0 0/14px 14px;opacity:.75}
+    .ticket-card-final .ticket-inner{position:relative;padding:26px 34px 0}
+    .ticket-card-final .ticket-logo{width:126px;height:126px;object-fit:contain;border-radius:18px;margin:0 auto 20px;display:block;background:#10281d;border:2px solid #d9a94f;box-shadow:0 8px 20px rgba(0,0,0,.24)}
+    .ticket-card-final .ticket-eyebrow{display:flex;align-items:center;justify-content:center;gap:20px;font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:#9b7439;font-weight:900;margin-bottom:10px}
+    .ticket-card-final .ticket-eyebrow span,.ticket-card-final .ticket-number-label span{width:50px;height:1px;background:#b78b43}
+    .ticket-card-final .ticket-title{font-family:Georgia,'Times New Roman',serif;font-size:48px;font-weight:900;line-height:1.04;margin:8px 0 10px;color:#10281d}
+    .ticket-card-final .ticket-place{font-size:20px;color:#4f574f;margin-bottom:28px}
+    .ticket-card-final .ticket-number-box{width:360px;max-width:86%;margin:0 auto;background:#10281d;border:2px solid #c99744;border-radius:18px;padding:18px 22px 22px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.24)}
+    .ticket-card-final .ticket-number-label{display:flex;align-items:center;justify-content:center;gap:18px;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#f0c978;font-weight:900;margin-bottom:10px}
+    .ticket-card-final .ticket-number-label span{width:42px;background:#c99744}
+    .ticket-card-final .ticket-number{font-family:Georgia,'Times New Roman',serif;font-size:96px;font-weight:900;line-height:.92;letter-spacing:.04em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.22)}
+    .ticket-card-final .ticket-details{margin:0 auto;text-align:left;background:rgba(255,255,255,.82);border:1px solid #e6ddd0;border-radius:18px;padding:24px 28px;box-shadow:0 8px 24px rgba(0,0,0,.11)}
+    .ticket-card-final .ticket-row{display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:center}
+    .ticket-card-final .ticket-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#10281d;color:#e6bb5b;border:2px solid #d6a34e;font-size:22px}
+    .ticket-card-final .ticket-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6f6b63;font-weight:800;margin-bottom:6px}
+    .ticket-card-final .ticket-value{font-size:24px;line-height:1.2;font-weight:900;color:#15191a;word-break:break-word}
+    .ticket-card-final .ticket-sep{border-top:1px dashed #cfc6b8;margin:18px 0}
+    .ticket-card-final .ticket-note{font-size:15px;color:#3f403d;margin-top:22px;line-height:1.5;text-align:center;background:#f1eadf;border:1px solid #e0d5c5;border-radius:12px;padding:12px 14px}
+    .ticket-card-final .ticket-foot{height:86px;margin-top:20px;background:#10281d}
+    @media(max-width:520px){.ticket-card-final{border-radius:18px;box-shadow:none}.ticket-card-final .shape-a{width:160px;height:82px}.ticket-card-final .shape-b{width:132px;height:30px;top:42px}.ticket-card-final .dots{width:120px;height:80px;background-size:10px 10px}.ticket-card-final .ticket-inner{padding:14px 14px 0}.ticket-card-final .ticket-logo{width:74px;height:74px;border-radius:13px;margin-bottom:9px}.ticket-card-final .ticket-eyebrow{gap:8px;font-size:10px;letter-spacing:.18em;margin-bottom:6px}.ticket-card-final .ticket-eyebrow span{width:22px}.ticket-card-final .ticket-title{font-size:28px;line-height:1.04;margin:5px 0 6px}.ticket-card-final .ticket-place{font-size:13px;line-height:1.25;margin-bottom:13px}.ticket-card-final .ticket-number-box{width:210px;max-width:78%;border-radius:13px;padding:10px 12px 12px}.ticket-card-final .ticket-number-label{font-size:9px;letter-spacing:.22em;gap:8px;margin-bottom:6px}.ticket-card-final .ticket-number-label span{width:22px}.ticket-card-final .ticket-number{font-size:54px}.ticket-card-final .ticket-details{padding:14px;border-radius:14px;margin-top:10px}.ticket-card-final .ticket-row{grid-template-columns:40px 1fr;gap:10px}.ticket-card-final .ticket-icon{width:36px;height:36px;font-size:16px}.ticket-card-final .ticket-label{font-size:10px;letter-spacing:.16em;margin-bottom:3px}.ticket-card-final .ticket-value{font-size:17px;line-height:1.12}.ticket-card-final .ticket-sep{margin:11px 0}.ticket-card-final .ticket-note{font-size:12px;line-height:1.35;margin-top:12px;padding:10px}.ticket-card-final .ticket-foot{height:42px;margin-top:12px}}
+  </style>
+  <div class="ticket-card-final">
+    <div class="shape-a"></div><div class="shape-b"></div><div class="dots"></div>
+    <div class="ticket-inner">
+      <img class="ticket-logo" src="asset/logo.png" alt="logo">
+      <div class="ticket-eyebrow"><span></span>TICKET PESERTA<span></span></div>
+      <div class="ticket-title">Lomba Mancing Danau</div>
+      <div class="ticket-place">Buper Munjuluhur - Karang Banjar</div>
+      <div class="ticket-number-box">
+        <div class="ticket-number-label"><span></span>Nomor Peserta<span></span></div>
+        <div class="ticket-number">${nomor}</div>
+      </div>
+      <div class="ticket-details">
+        <div class="ticket-row"><div class="ticket-icon">&#128100;</div><div><div class="ticket-label">Nama</div><div class="ticket-value">${escapeHtml(x.nama)}</div></div></div>
+        <div class="ticket-sep"></div>
+        <div class="ticket-row"><div class="ticket-icon">&#128205;</div><div><div class="ticket-label">Alamat</div><div class="ticket-value">${escapeHtml(x.desa)}</div></div></div>
+        <div class="ticket-note">Tunjukkan kupon ini saat registrasi di lokasi.</div>
+      </div>
+    </div>
+    <div class="ticket-foot"></div>
+  </div>`;
+}
 function openKupon(no){
   const x=data.find(v=>v.no===no); if(!x)return;
-  document.getElementById('kuponContent').innerHTML=`
-    <div class="c-ornament"></div>
-    <img src="asset/logo.png" class="c-logo" alt="logo">
-    <div class="c-event">Kupon Peserta</div>
-    <div class="c-title">Lomba Mancing Danau</div>
-    <div class="c-sub">Buper Munjuluhur - Karang Banjar</div>
-    <div class="c-number-card">
-      <div class="c-number-label">Nomor Pendaftaran</div>
-      <div class="c-number">${String(x.no).padStart(2,'0')}</div>
-      <div class="c-leaves"><span>‹</span><span>›</span></div>
-    </div>
-    <div class="c-details">
-      <div class="c-row">
-        <div class="c-icon">●</div>
-        <div><span class="c-label">Nama</span><span class="c-value">${escapeHtml(x.nama)}</span></div>
-      </div>
-      <div class="c-row">
-        <div class="c-icon">⌖</div>
-        <div><span class="c-label">Alamat</span><span class="c-value">${escapeHtml(x.desa)}</span></div>
-      </div>
-      <div class="c-note">ⓘ Tunjukkan kupon ini saat registrasi di lokasi.<br>⚠️ Simpan kupon ini baik-baik. Kupon yang hilang tidak dapat diganti.</div>
-    </div>
-    <div class="c-foot"></div>`;
+  const el=document.getElementById('kuponContent');
+  el.dataset.no=x.no;
+  el.innerHTML=ticketHTML(x);
   document.getElementById('kuponModal').classList.add('show');
 }
-function closeKupon(){document.getElementById('kuponModal').classList.remove('show')}
-function printKupon(){window.print()}async function saveData(){
+async function logoDataUrl(){
+  const res=await fetch('asset/logo.png');
+  const blob=await res.blob();
+  return await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(blob);
+  });
+}
+function roundRect(ctx,x,y,w,h,r){
+  const rr=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y);
+  ctx.lineTo(x+w-rr,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+rr);
+  ctx.lineTo(x+w,y+h-rr);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);
+  ctx.lineTo(x+rr,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-rr);
+  ctx.lineTo(x,y+rr);
+  ctx.quadraticCurveTo(x,y,x+rr,y);
+  ctx.closePath();
+}
+function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+  const words=String(text||'').split(/\s+/);
+  let line='', lines=0;
+  for(const word of words){
+    const test=line?`${line} ${word}`:word;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,y);
+      y+=lineHeight; lines++;
+      line=word;
+      if(maxLines&&lines>=maxLines-1) break;
+    }else line=test;
+  }
+  if(line) ctx.fillText(line,x,y);
+}
+async function drawTicketCanvas(ticket,logoSrc){
+  const canvas=document.createElement('canvas');
+  canvas.width=720; canvas.height=920;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,720,920);
+  roundRect(ctx,0,0,720,920,24); ctx.clip();
+  ctx.fillStyle='#fbf7ef'; ctx.fillRect(0,0,720,920);
+  ctx.fillStyle='#10281d'; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(290,0); ctx.quadraticCurveTo(235,120,0,150); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#c9963f'; ctx.globalAlpha=.85; ctx.beginPath(); ctx.moveTo(0,72); ctx.lineTo(240,72); ctx.quadraticCurveTo(190,116,0,130); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
+  ctx.strokeStyle='#ded4c4'; ctx.lineWidth=2; roundRect(ctx,1,1,718,918,24); ctx.stroke();
+  const logo=await new Promise((resolve,reject)=>{const img=new Image(); img.onload=()=>resolve(img); img.onerror=reject; img.src=logoSrc;});
+  roundRect(ctx,297,26,126,126,18); ctx.fillStyle='#10281d'; ctx.fill(); ctx.drawImage(logo,307,36,106,106); ctx.strokeStyle='#d9a94f'; ctx.lineWidth=2; roundRect(ctx,297,26,126,126,18); ctx.stroke();
+  ctx.textAlign='center';
+  ctx.fillStyle='#9b7439'; ctx.font='900 14px Arial'; ctx.fillText('TICKET PESERTA',360,190);
+  ctx.fillStyle='#10281d'; ctx.font='900 48px Georgia'; ctx.fillText('Lomba Mancing Danau',360,244);
+  ctx.fillStyle='#4f574f'; ctx.font='20px Arial'; ctx.fillText('Buper Munjuluhur - Karang Banjar',360,280);
+  roundRect(ctx,180,315,360,174,18); ctx.fillStyle='#10281d'; ctx.fill(); ctx.strokeStyle='#c99744'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#f0c978'; ctx.font='900 13px Arial'; ctx.fillText('NOMOR PESERTA',360,350);
+  ctx.fillStyle='#fff'; ctx.font='900 96px Georgia'; ctx.fillText(String(ticket.no).padStart(2,'0'),360,450);
+  roundRect(ctx,70,505,580,270,18); ctx.fillStyle='rgba(255,255,255,.86)'; ctx.fill(); ctx.strokeStyle='#e6ddd0'; ctx.stroke();
+  ctx.textAlign='left';
+  ctx.fillStyle='#10281d'; roundRect(ctx,98,535,52,52,26); ctx.fill(); ctx.fillStyle='#e6bb5b'; ctx.font='22px Arial'; ctx.fillText('P',116,570);
+  ctx.fillStyle='#6f6b63'; ctx.font='900 12px Arial'; ctx.fillText('NAMA',170,552);
+  ctx.fillStyle='#15191a'; ctx.font='900 24px Arial'; drawWrapped(ctx,ticket.nama,170,582,430,28,2);
+  ctx.strokeStyle='#cfc6b8'; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(98,625); ctx.lineTo(622,625); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#10281d'; roundRect(ctx,98,650,52,52,26); ctx.fill(); ctx.fillStyle='#e6bb5b'; ctx.font='22px Arial'; ctx.fillText('@',114,684);
+  ctx.fillStyle='#6f6b63'; ctx.font='900 12px Arial'; ctx.fillText('ALAMAT',170,667);
+  ctx.fillStyle='#15191a'; ctx.font='900 24px Arial'; drawWrapped(ctx,ticket.desa,170,697,430,28,2);
+  roundRect(ctx,105,725,510,42,12); ctx.fillStyle='#f1eadf'; ctx.fill(); ctx.strokeStyle='#e0d5c5'; ctx.stroke();
+  ctx.fillStyle='#3f403d'; ctx.textAlign='center'; ctx.font='15px Arial'; ctx.fillText('Tunjukkan kupon ini saat registrasi di lokasi.',360,752);
+  ctx.fillStyle='#10281d'; ctx.fillRect(0,834,720,86);
+  return canvas;
+}
+async function downloadKupon(){
+  const el=document.getElementById('kuponContent');
+  const target=data.find(v=>String(v.no)===String(el.dataset.no))||data.find(v=>el.innerHTML.indexOf(`>${String(v.no).padStart(2,'0')}</div>`)>-1);
+  if(!target) return;
+  try{
+    const logo=await logoDataUrl();
+    const canvas=await drawTicketCanvas(target,logo);
+    const blob=await new Promise((resolve,reject)=>canvas.toBlob(resolve,'image/png'));
+    if(!blob) throw new Error('blob kosong');
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`tiket-${target.kode||String(target.no).padStart(2,'0')}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  }catch(e){
+    alert('Download gagal dibuat. Coba refresh halaman lalu ulangi.');
+  }
+}
+async function saveData(){
   const nama=document.getElementById('namaInput').value.trim(), desa=document.getElementById('desaInput').value.trim();
   const rawNom=document.getElementById('nominasiInput').value.trim();
   if(!nama||!desa){alert('Nama dan desa/wilayah wajib diisi.');return}
@@ -465,7 +1081,6 @@ function printKupon(){window.print()}async function saveData(){
   }else{
     const nextNo=data.length?Math.max(...data.map(x=>x.no))+1:1;
     const rec={no:nextNo,nama,desa,nominasi};
-    localStorage.removeItem(CLEAR_KEY);
     try{
       const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
       if(!res.ok) throw new Error(res.status);
@@ -476,6 +1091,7 @@ function printKupon(){window.print()}async function saveData(){
       offline=true;setStatus('Mode offline — perubahan hanya tersimpan di browser',false);
     }
     data.push(rec);
+    sortByNo(data);
   }
   persist();closeModal();applySearch();
 }
@@ -489,16 +1105,28 @@ async function deleteData(no){
   }catch(e){
     offline=true;setStatus('Mode offline — penghapusan hanya tersimpan di browser',false);
   }
-  data=data.filter(v=>v.no!==no);persist();applySearch();
+  data=sortByNo(data.filter(v=>v.no!==no));persist();applySearch();
 }
-function resetData(){
-  if(confirm('Kembalikan semua data ke data awal 272 peserta? Perubahan CRUD akan hilang.')){
-    localStorage.removeItem(CLEAR_KEY);
-    data=structuredClone(INITIAL_DATA);
+async function toggleCheckin(no){
+  const x=data.find(v=>v.no===no); if(!x)return;
+  const next=!x.checked;
+  try{
+    const res=await fetch(`${API}/${no}/checkin`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({checked:next})});
+    if(!res.ok) throw new Error(res.status);
+    offline=false;setStatus('Terhubung ke Notion',true);
+  }catch(e){
+    offline=true;setStatus('Mode offline — perubahan hanya tersimpan di browser',false);
+  }
+  x.checked=next;
+  persist();applySearch();
+}
+async function resetData(){
+  if(confirm('Muat ulang data terbaru dari Notion?')){
+    data=[];
     persist();
     document.getElementById('search').value='';
     currentPage=1;
-    applySearch();
+    await init();
   }
 }
 async function clearData(){
@@ -510,18 +1138,46 @@ async function clearData(){
   }catch(e){
     offline=true;setStatus('Mode offline — kosong hanya di browser',false);
   }
-  localStorage.setItem(CLEAR_KEY,'1');
+  localStorage.removeItem(STORAGE_KEY);
   data=[];
   persist();
   document.getElementById('search').value='';
   currentPage=1;
   applySearch();
 }
+async function doLogout(){
+  try{await fetch('api/logout',{method:'POST'});}catch(e){}
+  location.href='/login';
+}
+function openPassword(){
+  document.getElementById('oldPasswordInput').value='';
+  document.getElementById('newPasswordInput').value='';
+  document.getElementById('confirmPasswordInput').value='';
+  document.getElementById('passwordModal').style.display='flex';
+}
+function closePassword(){
+  document.getElementById('passwordModal').style.display='none';
+}
+async function savePassword(){
+  const oldP=document.getElementById('oldPasswordInput').value;
+  const newP=document.getElementById('newPasswordInput').value;
+  const conf=document.getElementById('confirmPasswordInput').value;
+  if(!oldP||!newP){alert('Isi semua kolom');return;}
+  if(newP.length<6){alert('Password baru minimal 6 karakter');return;}
+  if(newP!==conf){alert('Password baru tidak cocok');return;}
+  try{
+    const res=await fetch('api/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oldPassword:oldP,newPassword:newP})});
+    const d=await res.json().catch(()=>({}));
+    if(res.ok){alert('Password berhasil diganti');closePassword();}
+    else alert(d.error||'Gagal ganti password');
+  }catch(e){alert('Koneksi gagal');}
+}
 function prevPage(){if(currentPage>1){currentPage--;render()}}
 function nextPage(){const pages=Math.max(1,Math.ceil(filtered.length/pageSize));if(currentPage<pages){currentPage++;render()}}
 document.getElementById('search').addEventListener('input',applySearch);
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.getElementById('kuponModal').addEventListener('click',e=>{if(e.target.id==='kuponModal')closeKupon()});
+document.getElementById('passwordModal').addEventListener('click',e=>{if(e.target.id==='passwordModal')closePassword()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 init();
 </script>
