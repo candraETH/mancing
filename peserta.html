@@ -7,6 +7,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#172033}
 .container{max-width:1100px;margin:auto;padding:24px}.header{background:#172033;color:#fff;border-radius:18px;padding:24px;margin-bottom:18px}
+.header-logo{flex:0 0 auto;margin-bottom:0}
+.header-logo img{width:96px;height:96px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff;display:block;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.header{display:flex;align-items:center;gap:16px}
 .header h1{margin:0 0 6px;font-size:25px}.header p{margin:0;color:#cbd5e1}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search{flex:1;min-width:250px;padding:13px 15px;border:1px solid #d8dee9;border-radius:12px;font-size:15px;outline:none}.search:focus{border-color:#64748b;box-shadow:0 0 0 3px #e2e8f0}
 button{border:0;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:600}.primary{background:#172033;color:white}.secondary{background:#e2e8f0;color:#172033}.danger{background:#fee2e2;color:#b91c1c}.edit{background:#e0e7ff;color:#3730a3}
@@ -38,10 +41,14 @@ td.nominasi:empty::after{content:'—';color:#cbd5e1;font-weight:400}
 tr.winner-row{background:#fffbeb}
 tr.winner-row td.no{background:#f59e0b}
 .rank-badge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;background:#f59e0b;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.sync-status{font-size:12px;color:#64748b;margin:8px 0 0}
+.sync-status.ok{color:#047857}
+.sync-status.err{color:#b91c1c}
 @media(max-width:700px){
   body{padding:0;background:#eef2f7;overflow-x:hidden}
   .container{padding:8px}
   .header{padding:16px;border-radius:0 0 18px 18px;margin-bottom:12px}
+  .header-logo img{width:64px;height:64px}
   .header h1{font-size:20px;line-height:1.3}
   .header p{font-size:13px}
   .toolbar{display:flex;flex-direction:column;gap:8px}
@@ -131,24 +138,88 @@ tr.winner-row td.no{background:#f59e0b}
   }
   .pagination button{min-width:44px;padding:10px}
 }
-@media(max-width:380px){
-  .search{grid-column:auto}
-  .stats{grid-template-columns:1fr 1fr 1fr}
-  .stat b{font-size:15px}
+.kupon-actions{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;padding:0 34px}
+.kupon-actions button{border-radius:8px;padding:16px 18px;font-size:17px;font-weight:800;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.kupon-actions .primary{background:linear-gradient(180deg,#e8c16d,#c8933e);color:#10281d;border:1px solid #b77f2d}
+.kupon-actions .secondary{background:#fffaf1;color:#10281d;border:1px solid #ddd4c4}
+.coupon-wrap{width:min(720px,100%);max-width:720px;margin:auto;background:#10281d;border-radius:22px;padding:18px 18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.coupon{min-height:0;background:#fbf7ef;border:1px solid #e4d8c6;border-radius:20px;padding:24px 34px 0;text-align:center;position:relative;overflow:hidden;color:#10281d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.coupon::before,.coupon::after{content:'';position:absolute;width:64px;height:64px;background:#10281d;border:3px solid #10281d;border-radius:50%;top:58%;transform:translateY(-50%);z-index:3}
+.coupon::before{left:-36px}.coupon::after{right:-36px}
+.coupon .c-ornament{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 89% 4%,rgba(202,151,68,.24) 0 2px,transparent 3px) 0 0/13px 13px,
+  linear-gradient(145deg,rgba(16,40,29,.96) 0 18%,transparent 18.2%),
+  linear-gradient(155deg,rgba(202,151,68,.72) 0 13%,transparent 13.2%);
+  opacity:.95}
+.coupon .c-ornament::after{content:'';position:absolute;inset:auto -4% 0 -4%;height:125px;background:#10281d;border-radius:34px 34px 0 0;box-shadow:0 -1px 0 rgba(202,151,68,.35)}
+.coupon .c-logo{width:126px;height:126px;object-fit:contain;border-radius:18px;margin:0 auto 18px;display:block;background:#10281d;border:2px solid #d9a94f;box-shadow:0 8px 18px rgba(0,0,0,.22);position:relative;z-index:1}
+.coupon .c-event{display:flex;align-items:center;justify-content:center;gap:22px;font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:#9b7439;font-weight:800;position:relative;z-index:1}
+.coupon .c-event::before,.coupon .c-event::after{content:'';width:52px;height:1px;background:#b78b43}
+.coupon .c-title{font-family:Georgia,Times New Roman,serif;font-size:46px;font-weight:800;line-height:1.05;margin:12px 0 10px;color:#10281d;position:relative;z-index:1}
+.coupon .c-sub{font-size:20px;color:#4f574f;margin-bottom:28px;position:relative;z-index:1}
+.coupon .c-sub::before{content:'\1F4CD';margin-right:8px;filter:grayscale(1)}
+.coupon .c-number-card{width:min(360px,84%);margin:0 auto 0;background:#10281d;border:2px solid #c99744;border-radius:18px;padding:18px 22px 22px;color:#fff;position:relative;z-index:1;box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.08)}
+.coupon .c-number-card::before{content:'';position:absolute;inset:8px;border-radius:13px;border:1px solid rgba(201,151,68,.34);background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 8px);pointer-events:none}
+.coupon .c-number-label{display:flex;align-items:center;justify-content:center;gap:18px;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#f0c978;font-weight:800;margin-bottom:10px;position:relative;z-index:1}
+.coupon .c-number-label::before,.coupon .c-number-label::after{content:'';width:42px;height:1px;background:#c99744}
+.coupon .c-number{font-family:Georgia,Times New Roman,serif;font-size:92px;font-weight:900;line-height:.95;letter-spacing:.04em;color:#fff;margin:0;text-shadow:0 3px 0 rgba(0,0,0,.22);position:relative;z-index:1}
+.coupon .c-leaves{position:absolute;inset:50px 32px 22px;display:flex;justify-content:space-between;align-items:end;color:#d8a548;font-size:46px;opacity:.95;pointer-events:none}
+.coupon .c-details{margin:0 auto 0;text-align:left;background:rgba(255,255,255,.78);border:1px solid #e6ddd0;border-radius:16px;padding:22px 26px;position:relative;z-index:1;box-shadow:0 8px 24px rgba(0,0,0,.11)}
+.coupon .c-row{display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:center;padding:0;font-size:18px}
+.coupon .c-row+.c-row{border-top:1px dashed #cfc6b8;margin-top:18px;padding-top:18px}
+.coupon .c-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#10281d;color:#e6bb5b;border:2px solid #d6a34e;box-shadow:0 7px 14px rgba(0,0,0,.16);font-size:25px}
+.coupon .c-label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6f6b63;font-weight:700;margin-bottom:6px}
+.coupon .c-value{display:block;font-size:24px;line-height:1.2;font-weight:850;color:#15191a;word-break:break-word}
+.coupon .c-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;background:#f1eadf;border:1px solid #e0d5c5;border-radius:12px;padding:12px 14px;font-size:15px;color:#3f403d;text-align:center}
+.coupon .c-foot{height:72px;margin:22px -34px 0;background:#10281d;position:relative;z-index:0}
+@media print{
+  body *{visibility:hidden}
+  #kuponModal,#kuponModal *{visibility:visible}
+  #kuponModal{position:absolute;inset:0;display:flex;background:#fff;padding:0}
+  #kuponModal .box{box-shadow:none;border:0;width:100%}
+  .kupon-actions{display:none}
+  .coupon-wrap{box-shadow:none;background:#10281d;width:100%;max-width:720px}
+  .coupon{box-shadow:none}
+}
+@media(max-width:620px){
+  .modal{padding:10px}
+  .coupon-wrap{padding:10px;border-radius:18px}
+  .coupon{padding:18px 18px 0;border-radius:16px}
+  .coupon .c-logo{width:92px;height:92px;border-radius:15px;margin-bottom:14px}
+  .coupon .c-event{font-size:11px;letter-spacing:.2em;gap:12px}
+  .coupon .c-event::before,.coupon .c-event::after{width:32px}
+  .coupon .c-title{font-size:34px}
+  .coupon .c-sub{font-size:16px;margin-bottom:20px}
+  .coupon .c-number-card{width:92%;padding:14px 14px 16px}
+  .coupon .c-number{font-size:72px}
+  .coupon .c-number-label{font-size:10px;letter-spacing:.24em;gap:10px}
+  .coupon .c-leaves{display:none}
+  .coupon .c-details{padding:18px 16px}
+  .coupon .c-row{grid-template-columns:48px 1fr;gap:14px}
+  .coupon .c-icon{width:44px;height:44px;font-size:21px}
+  .coupon .c-value{font-size:20px}
+  .coupon .c-foot{height:58px;margin:18px -18px 0}
+  .kupon-actions{grid-template-columns:1fr;gap:10px;padding:0}
+  .kupon-actions button{padding:14px 16px;font-size:16px}
 }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1>Lomba Mancing Danau</h1>
-    <p>Buper Munjuluhur - Karang Banjar</p>
+    <div class="header-logo"><img src="asset/logo.png" alt="Logo"></div>
+    <div>
+      <h1>Lomba Mancing Danau</h1>
+      <p>Buper Munjuluhur - Karang Banjar</p>
+    </div>
   </div>
 
   <div class="toolbar">
     <input id="search" class="search" placeholder="Cari nama, desa, atau nomor..." autocomplete="off">
     <button class="primary" onclick="openAdd()">+ Tambah Peserta</button>
     <button class="secondary" onclick="resetData()">Reset Data Awal</button>
+    <button class="danger" onclick="clearData()">Kosongkan Data</button>
+    <div id="syncStatus" class="sync-status">Menghubungkan ke Notion…</div>
   </div>
 
   <div class="stats">
@@ -191,7 +262,7 @@ tr.winner-row td.no{background:#f59e0b}
       <button class="secondary" onclick="nextPage()">›</button>
     </div>
   </div>
-  <div class="note">Nomor asli tetap dipertahankan saat pencarian. Jika data dihapus, nomor peserta lain tidak otomatis berubah.</div>
+  <div class="note"></div>
 </div>
 
 <div id="modal" class="modal">
@@ -207,14 +278,29 @@ tr.winner-row td.no{background:#f59e0b}
   </div>
 </div>
 
+<div id="kuponModal" class="modal">
+  <div class="box coupon-wrap">
+    <div class="coupon" id="kuponContent"></div>
+    <div class="kupon-actions">
+      <button class="secondary" onclick="closeKupon()">Tutup</button>
+      <button class="primary" onclick="printKupon()">🖨 Cetak Kupon</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const INITIAL_DATA = [{"no": 1, "nama": "Nur sodik", "desa": "Sumingkir"}, {"no": 2, "nama": "Pandu Argawinata", "desa": "Stabelan"}, {"no": 3, "nama": "Luvana Ardiansyah", "desa": "Klapasawit"}, {"no": 4, "nama": "Kaiman", "desa": "Sumingkir"}, {"no": 5, "nama": "Odi", "desa": "Sumingkir"}, {"no": 6, "nama": "Yono", "desa": "Lemah meteng"}, {"no": 7, "nama": "Supri", "desa": "Lemah meteng"}, {"no": 8, "nama": "Nento", "desa": "Lemah meteng"}, {"no": 9, "nama": "Riono", "desa": "Lemah meteng"}, {"no": 10, "nama": "Uung item", "desa": "Karang manyar"}, {"no": 11, "nama": "Samin gondrong", "desa": "Karang manyar"}, {"no": 12, "nama": "Yuli Suwung", "desa": "Karang Manyar"}, {"no": 13, "nama": "Pak Jari", "desa": "Patemon"}, {"no": 14, "nama": "eka", "desa": "mewek"}, {"no": 15, "nama": "silo", "desa": "mewek"}, {"no": 16, "nama": "subuh", "desa": "karang banjar"}, {"no": 17, "nama": "arman", "desa": "karang banjar"}, {"no": 18, "nama": "Papih jafar", "desa": "karangklesem"}, {"no": 19, "nama": "Bos didon", "desa": "penaruban"}, {"no": 20, "nama": "Febri", "desa": "penaruban"}, {"no": 21, "nama": "Gayuh", "desa": "penaruban"}, {"no": 22, "nama": "Vian", "desa": "penaruban"}, {"no": 23, "nama": "indra", "desa": "peniron"}, {"no": 24, "nama": "agus", "desa": "peniron"}, {"no": 25, "nama": "wuwun", "desa": "peniron"}, {"no": 26, "nama": "ozan", "desa": "peniron"}, {"no": 27, "nama": "imam", "desa": "kajongan"}, {"no": 28, "nama": "yono", "desa": "kuncen"}, {"no": 29, "nama": "sono", "desa": "kuncen"}, {"no": 30, "nama": "budi gundul", "desa": "karang banjar"}, {"no": 31, "nama": "novan", "desa": "kuncen"}, {"no": 32, "nama": "mas taat", "desa": "kuncen"}, {"no": 33, "nama": "dion", "desa": "bancar"}, {"no": 34, "nama": "mamik", "desa": "karangbanjar"}, {"no": 35, "nama": "triono", "desa": "karangsari"}, {"no": 36, "nama": "saban", "desa": "karangsari"}, {"no": 37, "nama": "agus", "desa": "karangsari"}, {"no": 38, "nama": "ade", "desa": "jompo"}, {"no": 39, "nama": "doni papih jafar", "desa": "karnglesem"}, {"no": 40, "nama": "satrio", "desa": "karangbanjar"}, {"no": 41, "nama": "anang", "desa": "karangbanjar"}, {"no": 42, "nama": "bangun", "desa": "karangbanjar"}, {"no": 43, "nama": "iko", "desa": "jompo"}, {"no": 44, "nama": "juki", "desa": "beji"}, {"no": 45, "nama": "bakhtiar syadzqli", "desa": "kedungunter bms"}, {"no": 46, "nama": "galank sasmita", "desa": "pbg wetan"}, {"no": 47, "nama": "iqbal", "desa": "karngbanjar"}, {"no": 48, "nama": "Sugeng", "desa": "karangjati"}, {"no": 49, "nama": "Joriman", "desa": "karangjati"}, {"no": 50, "nama": "Dias", "desa": "bolang hair"}, {"no": 51, "nama": "jatno", "desa": "bolang hair"}, {"no": 52, "nama": "fadil", "desa": "bolang hair"}, {"no": 53, "nama": "krisjon", "desa": "bolang hair"}, {"no": 54, "nama": "agung", "desa": "bolang hair"}, {"no": 55, "nama": "rido", "desa": "bolang hair"}, {"no": 56, "nama": "mas indra", "desa": "bolang hair"}, {"no": 57, "nama": "Fildan", "desa": "bolang hair"}, {"no": 58, "nama": "Apit", "desa": "bolang hair"}, {"no": 59, "nama": "david", "desa": "munjul sabrang"}, {"no": 60, "nama": "toni", "desa": "munjul sabrang"}, {"no": 61, "nama": "bondan", "desa": "meri"}, {"no": 62, "nama": "rico", "desa": "penaruban"}, {"no": 63, "nama": "Triono", "desa": "Karangbanjar"}, {"no": 64, "nama": "tian", "desa": "munjul sabrang"}, {"no": 65, "nama": "kukuh andri", "desa": "limbangan"}, {"no": 66, "nama": "sugi 1", "desa": "kr banjar"}, {"no": 67, "nama": "sugi 2", "desa": "kr banjar"}, {"no": 68, "nama": "marko", "desa": "kr banjar"}, {"no": 69, "nama": "riski", "desa": "kr klesem"}, {"no": 70, "nama": "ande", "desa": "kr banjar"}, {"no": 71, "nama": "kale", "desa": "kr banjar"}, {"no": 72, "nama": "yakul", "desa": "kr banjar"}, {"no": 73, "nama": "diki", "desa": "kr banjar"}, {"no": 74, "nama": "sumar", "desa": "kr banjar"}, {"no": 75, "nama": "yitno", "desa": "karangbanjar"}, {"no": 76, "nama": "dani", "desa": "karangbanjar"}, {"no": 77, "nama": "avil", "desa": "karangbanjar"}, {"no": 78, "nama": "fian", "desa": "karangbanjar"}, {"no": 79, "nama": "andi", "desa": "karangbanjar"}, {"no": 80, "nama": "kaji warno", "desa": "berobot"}, {"no": 81, "nama": "pak turip", "desa": "lemah meteng"}, {"no": 82, "nama": "pak suti / saryun", "desa": "lemah meteng"}, {"no": 83, "nama": "bangkit", "desa": "lemah meteng"}, {"no": 84, "nama": "sinur", "desa": "lemah meteng"}, {"no": 85, "nama": "topan", "desa": "berobot"}, {"no": 86, "nama": "bagyo", "desa": "berobot"}, {"no": 87, "nama": "harianto", "desa": "bolang hair"}, {"no": 88, "nama": "redi", "desa": "bandingan"}, {"no": 89, "nama": "edun", "desa": "arsantaka"}, {"no": 90, "nama": "dabeng", "desa": "arsantaka"}, {"no": 91, "nama": "sutri", "desa": "Kutasari"}, {"no": 92, "nama": "fian uce", "desa": "kr banjar"}, {"no": 93, "nama": "wahyu", "desa": "kr banjar"}, {"no": 94, "nama": "rafka", "desa": "wirasana"}, {"no": 95, "nama": "bung tomo", "desa": "karangbanjar"}, {"no": 96, "nama": "pak taryo", "desa": "kr banjar"}, {"no": 97, "nama": "bowo", "desa": "kuncen"}, {"no": 98, "nama": "faisal 1", "desa": "pagedangan"}, {"no": 99, "nama": "faisal 2", "desa": "pagedangan"}, {"no": 100, "nama": "Ipul", "desa": "galuh"}, {"no": 101, "nama": "Kukuh noval", "desa": "kutasari"}, {"no": 102, "nama": "Pak kambal", "desa": "wirasana"}, {"no": 103, "nama": "Ugi", "desa": "wirasana"}, {"no": 104, "nama": "Wahyu belong", "desa": "karanggambas"}, {"no": 105, "nama": "Sinur1", "desa": "selinga"}, {"no": 106, "nama": "Sinur2", "desa": "selinga"}, {"no": 107, "nama": "Marni", "desa": "kuncen"}, {"no": 108, "nama": "Ato", "desa": "babakan"}, {"no": 109, "nama": "Dani dewantah", "desa": "kr kemojing"}, {"no": 110, "nama": "Sarif mahardika", "desa": "kr kemojing"}, {"no": 111, "nama": "Wili", "desa": "meri"}, {"no": 112, "nama": "Juni", "desa": "meri"}, {"no": 113, "nama": "Anip", "desa": "kr jambe"}, {"no": 114, "nama": "Budi", "desa": "kr jambe"}, {"no": 115, "nama": "Nawang", "desa": "babakan"}, {"no": 116, "nama": "Anto", "desa": "kuncen"}, {"no": 117, "nama": "Damas azrial", "desa": "purbalingga lor"}, {"no": 118, "nama": "Dimas azrial", "desa": "purbalingga lor"}, {"no": 119, "nama": "Mbah suyit", "desa": "kr banjar"}, {"no": 120, "nama": "Solihin", "desa": "beji"}, {"no": 121, "nama": "Toni", "desa": "Karangbanjar"}, {"no": 122, "nama": "Sugeng", "desa": "limbangan"}, {"no": 123, "nama": "Hamdi", "desa": "padamara"}, {"no": 124, "nama": "Hamdi", "desa": "padamara"}, {"no": 125, "nama": "Hamdi", "desa": "padamara"}, {"no": 126, "nama": "Vikri", "desa": "limbangan"}, {"no": 127, "nama": "Sarif", "desa": "wiranaya"}, {"no": 128, "nama": "Lukman fadil", "desa": "pengadegan"}, {"no": 129, "nama": "Lutfi 1", "desa": "gombong , belik"}, {"no": 130, "nama": "Lutfi 2", "desa": "gombong,belik"}, {"no": 131, "nama": "Pupung", "desa": "karangbanjar"}, {"no": 132, "nama": "Oza isnandi septian", "desa": "jompo,kalimanah"}, {"no": 133, "nama": "Rendy", "desa": "lemahmeteng"}, {"no": 134, "nama": "Eko", "desa": "lemahmeteng"}, {"no": 135, "nama": "Ali imron", "desa": "karangreja"}, {"no": 136, "nama": "Tofik hidayah", "desa": "karangreja"}, {"no": 137, "nama": "Soim", "desa": "mutiara purwokerto"}, {"no": 138, "nama": "Rohmat", "desa": "mutiara purwokerto"}, {"no": 139, "nama": "Daryoto", "desa": "karang reja"}, {"no": 140, "nama": "Wagimin", "desa": "karang reja"}, {"no": 141, "nama": "Gono", "desa": "sumingkir"}, {"no": 142, "nama": "Inung", "desa": "kuncen"}, {"no": 143, "nama": "wawan", "desa": "karangjambe"}, {"no": 144, "nama": "eko", "desa": "krang jambe"}, {"no": 145, "nama": "manto", "desa": "kr jamber"}, {"no": 146, "nama": "Aziz", "desa": "penambongan"}, {"no": 147, "nama": "Kang rasmin", "desa": "mangli"}, {"no": 148, "nama": "Ayan", "desa": "sumingkir"}, {"no": 149, "nama": "Azam", "desa": "kali gondang"}, {"no": 150, "nama": "Andes", "desa": "kali gondang"}, {"no": 151, "nama": "Masrih", "desa": "Kradenan"}, {"no": 152, "nama": "Sitri", "desa": "Kradenan"}, {"no": 153, "nama": "Satria", "desa": "kradenan"}, {"no": 154, "nama": "Iksan", "desa": "kradenan"}, {"no": 155, "nama": "Andi", "desa": "kradenan"}, {"no": 156, "nama": "Wiwit", "desa": "kradenan"}, {"no": 157, "nama": "Rasiman", "desa": "kutasari"}, {"no": 158, "nama": "Sipon", "desa": "kuncen"}, {"no": 159, "nama": "Muhadi", "desa": "sumingkir"}, {"no": 160, "nama": "Dimin", "desa": "karangbanjar"}, {"no": 161, "nama": "aplil Priyanto", "desa": "Limbangan"}, {"no": 162, "nama": "Syukur hidayat", "desa": "Limbangan"}, {"no": 163, "nama": "carim", "desa": "limbangan"}, {"no": 164, "nama": "Dholy", "desa": "Munjul"}, {"no": 165, "nama": "Andra", "desa": "kr klesem"}, {"no": 166, "nama": "Pak taryo", "desa": "kr manyar"}, {"no": 167, "nama": "Adryan", "desa": "ump dukuh waluh"}, {"no": 168, "nama": "Ghatan", "desa": "ump dukuh waluh"}, {"no": 169, "nama": "Tangguh", "desa": "ump dukuh waluh"}, {"no": 170, "nama": "Darwiz", "desa": "ump dukuh waluh"}, {"no": 171, "nama": "Pepeng", "desa": "ump dukuh waluh"}, {"no": 172, "nama": "Aying", "desa": "kr banjar"}, {"no": 173, "nama": "Mr Suryadi", "desa": "karangsempu"}, {"no": 174, "nama": "Reza kambing 1", "desa": "punggawa"}, {"no": 175, "nama": "Reza kambing 2", "desa": "punggawa"}, {"no": 176, "nama": "Evan", "desa": "kuncen"}, {"no": 177, "nama": "Dika", "desa": "kr sempu"}, {"no": 178, "nama": "Dirin", "desa": "kr sempu"}, {"no": 179, "nama": "Wandi", "desa": "kr sempu"}, {"no": 180, "nama": "Salam", "desa": "walik"}, {"no": 181, "nama": "Ritno", "desa": "kr sempu"}, {"no": 182, "nama": "Yatin 1", "desa": "kuncen"}, {"no": 183, "nama": "Yatin 2", "desa": "kuncen"}, {"no": 184, "nama": "Dirman wasit", "desa": "wirasana"}, {"no": 185, "nama": "Fikri", "desa": "penaruban"}, {"no": 186, "nama": "Aldi pamungkas", "desa": "penaruban"}, {"no": 187, "nama": "Alin 1", "desa": "kali kabong"}, {"no": 188, "nama": "Alin 2", "desa": "kalo kabong"}, {"no": 189, "nama": "Said agil", "desa": "pagrandong mrebet"}, {"no": 190, "nama": "Kujo", "desa": "munjul"}, {"no": 191, "nama": "Guteng", "desa": "munjul"}, {"no": 192, "nama": "Wiyatno", "desa": "kalongan"}, {"no": 193, "nama": "Sipur", "desa": "munjul"}, {"no": 194, "nama": "Slamet", "desa": "Beji"}, {"no": 195, "nama": "Basirun", "desa": "Sambeng Kulon"}, {"no": 196, "nama": "Wahyu", "desa": "Krbnjar"}, {"no": 197, "nama": "Ito", "desa": "krbnjar"}, {"no": 198, "nama": "Tofik", "desa": "Tangkisan mrebet"}, {"no": 199, "nama": "Asep", "desa": "Karangbanjar"}, {"no": 200, "nama": "Sunardi", "desa": "pbg lor"}, {"no": 201, "nama": "Ahmad khoerudin", "desa": "kalapacung"}, {"no": 202, "nama": "Syafi", "desa": "bolang hair"}, {"no": 203, "nama": "Kang bowo", "desa": "limbangan"}, {"no": 204, "nama": "Kang rustman", "desa": "limbangan"}, {"no": 205, "nama": "Mas heri", "desa": "limbangan"}, {"no": 206, "nama": "Eki riyanto", "desa": "karangmanyar"}, {"no": 207, "nama": "Irman", "desa": "kr banjar"}, {"no": 208, "nama": "Budi yuwono", "desa": "lambur mrebet"}, {"no": 209, "nama": "Aenur", "desa": "keponggok"}, {"no": 210, "nama": "Vivik", "desa": "Slinga"}, {"no": 211, "nama": "Adi", "desa": "Blater"}, {"no": 212, "nama": "Drajat", "desa": "krbanjar"}, {"no": 213, "nama": "Bento junior", "desa": "wirasana"}, {"no": 214, "nama": "Dedi", "desa": "karangsempu"}, {"no": 215, "nama": "nurul margiono", "desa": "karangklesem"}, {"no": 216, "nama": "Febi megianto", "desa": "kaligondang"}, {"no": 217, "nama": "Fika bahirul", "desa": "kaligondang"}, {"no": 218, "nama": "Ragil", "desa": "dermaji"}, {"no": 219, "nama": "Afid", "desa": "karangreja"}, {"no": 220, "nama": "Roza setiardi", "desa": "kajongan"}, {"no": 221, "nama": "Monika Febriani", "desa": "kajongan"}, {"no": 222, "nama": "Birin/Arkan", "desa": "kuncen"}, {"no": 223, "nama": "Dede", "desa": "Kuncen"}, {"no": 224, "nama": "Mahril", "desa": "Kuncen"}, {"no": 225, "nama": "Rois", "desa": "lemah meteng"}, {"no": 226, "nama": "Wagirin", "desa": "kr reja ,kdung jampang"}, {"no": 227, "nama": "Hamdi 4", "desa": "padamara"}, {"no": 228, "nama": "Muslihat", "desa": "bojongsari"}, {"no": 229, "nama": "Sahum", "desa": "munjuluhur"}, {"no": 230, "nama": "Supono", "desa": "kembaran kulon"}, {"no": 231, "nama": "Wirya", "desa": "bobotsari"}, {"no": 232, "nama": "Dika pratama", "desa": "kembaran kulon"}, {"no": 233, "nama": "Toro bayu 1", "desa": "karangbanjar"}, {"no": 234, "nama": "Toro bayu 2", "desa": "karangbanjar"}, {"no": 235, "nama": "Toro bayu 3", "desa": "karangbanjar"}, {"no": 236, "nama": "Agus 1", "desa": "munjul"}, {"no": 237, "nama": "Agus 2", "desa": "munjul) (-30"}, {"no": 238, "nama": "Eko budiman", "desa": "kalimanah"}, {"no": 239, "nama": "Arif", "desa": "kalimanah"}, {"no": 240, "nama": "Emen", "desa": "beji"}, {"no": 241, "nama": "Pak supri", "desa": "sayangan"}, {"no": 242, "nama": "Wiwit", "desa": "karangbanjar"}, {"no": 243, "nama": "Nanang", "desa": "Lamuk"}, {"no": 244, "nama": "Safrudin", "desa": "Munjuluhur"}, {"no": 245, "nama": "Epik", "desa": "Munjuluhur"}, {"no": 246, "nama": "Muslihun", "desa": "karangtengil"}, {"no": 247, "nama": "Chaerul anwar", "desa": "gang panca"}, {"no": 248, "nama": "Iyut", "desa": "karangbanjar"}, {"no": 249, "nama": "Andi", "desa": "renan"}, {"no": 250, "nama": "Andi", "desa": "slinga"}, {"no": 251, "nama": "Rano", "desa": "karangsempu"}, {"no": 252, "nama": "Anto", "desa": "karangsempu"}, {"no": 253, "nama": "Waryo", "desa": "wirasana"}, {"no": 254, "nama": "Soiman", "desa": "wirasana"}, {"no": 255, "nama": "Fardan", "desa": "karangkabur"}, {"no": 256, "nama": "Pak narto", "desa": "karangkabur"}, {"no": 257, "nama": "Himawan sirno", "desa": "munjul"}, {"no": 258, "nama": "Cahya al afasy", "desa": "bojongsari"}, {"no": 259, "nama": "Umam", "desa": "tugu gewok"}, {"no": 260, "nama": "Slamet", "desa": "Krajan,Kalongan"}, {"no": 261, "nama": "Marno", "desa": "krajan,kalongan"}, {"no": 262, "nama": "Yuli casper 1", "desa": "karangsempu"}, {"no": 263, "nama": "Yuli casper 2", "desa": "karangsempu"}, {"no": 264, "nama": "Yuli casper 3", "desa": "karangsempu"}, {"no": 265, "nama": "Yuli casper 4", "desa": "karangsempu"}, {"no": 266, "nama": "Yuli casper 5", "desa": "karangsmepu"}, {"no": 267, "nama": "Yuli casper 6", "desa": "karangsempu"}, {"no": 268, "nama": "Yuli casper 7", "desa": "karangsempu"}, {"no": 269, "nama": "Sidiq", "desa": "karang duren bbs"}, {"no": 270, "nama": "Alfi", "desa": "carang manggang"}, {"no": 271, "nama": "Ibnu", "desa": "carang manggang"}, {"no": 272, "nama": "Dwi wahyun priwandani", "desa": "kaligondang"}];
 const STORAGE_KEY='pesertaSudahMembayar_v1';
-let data=loadData(), filtered=[], currentPage=1, editingNo=null;
+const CLEAR_KEY='pesertaKosong_v1';
+const API='api/peserta';
+let data=loadLocal(), filtered=[], currentPage=1, editingNo=null, offline=false;
 const pageSize=20;
 
-function loadData(){
+function loadLocal(){
   try{
+    const cleared=localStorage.getItem(CLEAR_KEY);
+    if(cleared==='1') return [];
+
     const saved=localStorage.getItem(STORAGE_KEY);
     if(!saved) return structuredClone(INITIAL_DATA);
 
@@ -234,6 +320,31 @@ function loadData(){
   }
 }
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function setStatus(msg,ok){
+  const el=document.getElementById('syncStatus');
+  if(el){el.textContent=msg;el.className='sync-status '+(ok?'ok':'err')}
+}
+async function init(){
+  try{
+    const res=await fetch(API);
+    if(res.ok){
+      const rows=await res.json();
+      if(Array.isArray(rows)&&rows.length){
+        data=rows.map(r=>({no:r.no,nama:r.nama,desa:r.desa,nominasi:r.nominasi,_pageId:r.pageId}));
+        persist();
+        setStatus('Terhubung ke Notion',true);
+      }else{
+        setStatus('Database Notion kosong',true);
+      }
+      offline=false;
+    }else{
+      offline=true;setStatus('Server tidak merespon — memakai data lokal',false);
+    }
+  }catch(e){
+    offline=true;setStatus('Mode offline — memakai data lokal',false);
+  }
+  applySearch();
+}
 function normalize(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function applySearch(){
   const input=document.getElementById('search');
@@ -261,6 +372,7 @@ function render(){
       <td class="nominasi">${escapeHtml(w)}</td>
       <td class="actions">
         <button class="edit" onclick="openEdit(${x.no})">Edit</button>
+        <button class="secondary" onclick="openKupon(${x.no})">Kupon</button>
         <button class="danger" onclick="deleteData(${x.no})">Hapus</button>
       </td>
     </tr>`;
@@ -307,25 +419,81 @@ function renderWinners(){
 function openAdd(){editingNo=null;document.getElementById('modalTitle').textContent='Tambah Peserta';document.getElementById('namaInput').value='';document.getElementById('desaInput').value='';document.getElementById('nominasiInput').value='';document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
 function openEdit(no){const x=data.find(v=>v.no===no);if(!x)return;editingNo=no;document.getElementById('modalTitle').textContent='Edit Peserta';document.getElementById('namaInput').value=x.nama;document.getElementById('desaInput').value=x.desa;document.getElementById('nominasiInput').value=x.nominasi==null?'':x.nominasi;document.getElementById('modal').classList.add('show');document.getElementById('namaInput').focus()}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
-function saveData(){
+function openKupon(no){
+  const x=data.find(v=>v.no===no); if(!x)return;
+  document.getElementById('kuponContent').innerHTML=`
+    <div class="c-ornament"></div>
+    <img src="asset/logo.png" class="c-logo" alt="logo">
+    <div class="c-event">Kupon Peserta</div>
+    <div class="c-title">Lomba Mancing Danau</div>
+    <div class="c-sub">Buper Munjuluhur - Karang Banjar</div>
+    <div class="c-number-card">
+      <div class="c-number-label">Nomor Pendaftaran</div>
+      <div class="c-number">${String(x.no).padStart(2,'0')}</div>
+      <div class="c-leaves"><span>‹</span><span>›</span></div>
+    </div>
+    <div class="c-details">
+      <div class="c-row">
+        <div class="c-icon">●</div>
+        <div><span class="c-label">Nama</span><span class="c-value">${escapeHtml(x.nama)}</span></div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">⌖</div>
+        <div><span class="c-label">Alamat</span><span class="c-value">${escapeHtml(x.desa)}</span></div>
+      </div>
+      <div class="c-note">ⓘ Tunjukkan kupon ini saat registrasi di lokasi.<br>⚠️ Simpan kupon ini baik-baik. Kupon yang hilang tidak dapat diganti.</div>
+    </div>
+    <div class="c-foot"></div>`;
+  document.getElementById('kuponModal').classList.add('show');
+}
+function closeKupon(){document.getElementById('kuponModal').classList.remove('show')}
+function printKupon(){window.print()}async function saveData(){
   const nama=document.getElementById('namaInput').value.trim(), desa=document.getElementById('desaInput').value.trim();
   const rawNom=document.getElementById('nominasiInput').value.trim();
   if(!nama||!desa){alert('Nama dan desa/wilayah wajib diisi.');return}
   const nominasi=rawNom===''||isNaN(parseFloat(rawNom))?null:parseFloat(rawNom);
   if(editingNo!==null){
-    const x=data.find(v=>v.no===editingNo); if(x){x.nama=nama;x.desa=desa;x.nominasi=nominasi}
+    const x=data.find(v=>v.no===editingNo); if(!x)return;
+    try{
+      const res=await fetch(API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:x.no,nama,desa,nominasi})});
+      if(!res.ok) throw new Error(res.status);
+      offline=false;setStatus('Terhubung ke Notion',true);
+    }catch(e){
+      offline=true;setStatus('Mode offline — perubahan hanya tersimpan di browser',false);
+    }
+    x.nama=nama;x.desa=desa;x.nominasi=nominasi;
   }else{
     const nextNo=data.length?Math.max(...data.map(x=>x.no))+1:1;
-    data.push({no:nextNo,nama,desa,nominasi});
+    const rec={no:nextNo,nama,desa,nominasi};
+    localStorage.removeItem(CLEAR_KEY);
+    try{
+      const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+      if(!res.ok) throw new Error(res.status);
+      const created=await res.json();
+      if(created&&created.pageId) rec._pageId=created.pageId;
+      offline=false;setStatus('Terhubung ke Notion',true);
+    }catch(e){
+      offline=true;setStatus('Mode offline — perubahan hanya tersimpan di browser',false);
+    }
+    data.push(rec);
   }
   persist();closeModal();applySearch();
 }
-function deleteData(no){
+async function deleteData(no){
   const x=data.find(v=>v.no===no); if(!x)return;
-  if(confirm(`Hapus peserta nomor ${no} - ${x.nama}?`)){data=data.filter(v=>v.no!==no);persist();applySearch()}
+  if(!confirm(`Hapus peserta nomor ${no} - ${x.nama}?`))return;
+  try{
+    const res=await fetch(`${API}?no=${no}`,{method:'DELETE'});
+    if(!res.ok) throw new Error(res.status);
+    offline=false;setStatus('Terhubung ke Notion',true);
+  }catch(e){
+    offline=true;setStatus('Mode offline — penghapusan hanya tersimpan di browser',false);
+  }
+  data=data.filter(v=>v.no!==no);persist();applySearch();
 }
 function resetData(){
   if(confirm('Kembalikan semua data ke data awal 272 peserta? Perubahan CRUD akan hilang.')){
+    localStorage.removeItem(CLEAR_KEY);
     data=structuredClone(INITIAL_DATA);
     persist();
     document.getElementById('search').value='';
@@ -333,12 +501,29 @@ function resetData(){
     applySearch();
   }
 }
+async function clearData(){
+  if(!confirm('Kosongkan SEMUA data peserta? Data di Notion akan dihapus permanen.')) return;
+  try{
+    const res=await fetch(API,{method:'DELETE'});
+    if(!res.ok) throw new Error(res.status);
+    offline=false;setStatus('Terhubung ke Notion',true);
+  }catch(e){
+    offline=true;setStatus('Mode offline — kosong hanya di browser',false);
+  }
+  localStorage.setItem(CLEAR_KEY,'1');
+  data=[];
+  persist();
+  document.getElementById('search').value='';
+  currentPage=1;
+  applySearch();
+}
 function prevPage(){if(currentPage>1){currentPage--;render()}}
 function nextPage(){const pages=Math.max(1,Math.ceil(filtered.length/pageSize));if(currentPage<pages){currentPage++;render()}}
 document.getElementById('search').addEventListener('input',applySearch);
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('kuponModal').addEventListener('click',e=>{if(e.target.id==='kuponModal')closeKupon()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-applySearch();
+init();
 </script>
 </body>
 </html>
